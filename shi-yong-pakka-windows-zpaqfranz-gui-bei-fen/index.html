@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="keywords" content="一个记录折腾过程的博客">
+<meta name="description" content="纸上得来终觉浅，绝知此事要躬行">
+<meta name="theme-color" content="#212529">
+<meta name="generator" content="Gridea Pro 1.4.0">
+<title>使用 PAKKA (Windows zpaqfranz GUI) 备份 | BA7LCY的记事本</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1798732048">
+<link rel="stylesheet" href="/media/css/pisces.css">
+<link rel="stylesheet" href="/media/fonts/font-awesome.css">
+<link
+  href="//fonts.loli.net/css?family=Monda:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|Rosario:300,300italic,400,400italic,700,700italic|PT Mono:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext"
+  rel="stylesheet" type="text/css">
+
+<link href="/media/hljs/styles/default.css"
+  rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/main.css">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<script src="/media/js/jquery.js"></script>
+<script src="/media/hljs/highlight.js"></script>
+<script src="/media/js/velocity.min.js"></script>
+<style>
+.main-title,.subtitle,.nav-item,.pisces .sidebar,.gemini .sidebar,.post,.page,.tag-year,.tag-archive-node,.tag-post-node,.cloud-tag{opacity:1!important}
+.brand,.pisces .main-title,.pisces .subtitle{top:0!important;opacity:1!important}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes next-enter{from{transform:translateY(-6px)}to{transform:translateY(0)}}
+ .post,.nav-item,.tag-archive-node{animation:next-enter .28s ease-out}
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css"
+  integrity="sha384-zB1R0rpPzHqg7Kpt0Aljp8JPLqbXI3bhnPWROx27a9N0Ll6ZP/+DiW/UqRcLbRjq" crossorigin="anonymous">
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"
+  integrity="sha384-y23I5Q6l+B6vatafAwxRu/0oK/79VlbSz7Q9aiSZUvyWYIYsd+qj+o24G5ZU2zJz" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-kWPLUVMOks5AQFrykwIup5lo0m3iMkkHrD0uJ4H5cjeGihAutqP0yW0J6dpFiVkI" crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"></script>
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123786485-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'UA-123786485-1');
+</script>
+
+
+
+
+  <meta name="description" content="使用 PAKKA (Windows zpaqfranz GUI) 备份" />
+  <meta name="keywords" content="Windows,ZPAQ,备份工具,zpaqfranz,备份" />
+<meta name="description" content="在群里经常看到大佬们都在说 ZPAQ 来备份，研究了一下，GUI 版，够用就行 | 下载连接 | zpaq 手册页 | zpaqfranz &amp;hellip;">
+<link rel="canonical" href="https://blog.ba7lcy.com/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"使用 PAKKA (Windows zpaqfranz GUI) 备份","url":"https://blog.ba7lcy.com/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/","description":"在群里经常看到大佬们都在说 ZPAQ 来备份，研究了一下，GUI 版，够用就行 | 下载连接 | zpaq 手册页 | zpaqfranz \u0026hellip;","datePublished":"2025-05-13T15:21:40+08:00","dateModified":"2026-12-31T22:49:49+08:00","author":{"@type":"Person","name":"BA7LCY的记事本","url":"https://blog.ba7lcy.com/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://blog.ba7lcy.com/gravatar-default"},"name":"BA7LCY的记事本"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://blog.ba7lcy.com","name":"BA7LCY的记事本","position":1},{"@type":"ListItem","item":"https://blog.ba7lcy.com/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/","name":"使用 PAKKA (Windows zpaqfranz GUI) 备份","position":2}]}</script>
+<meta property="og:title" content="使用 PAKKA (Windows zpaqfranz GUI) 备份">
+<meta property="og:description" content="在群里经常看到大佬们都在说 ZPAQ 来备份，研究了一下，GUI 版，够用就行 | 下载连接 | zpaq 手册页 | zpaqfranz &amp;hellip;">
+<meta property="og:url" content="https://blog.ba7lcy.com/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BA7LCY的记事本">
+<meta property="og:image" content="https://blog.ba7lcy.com/gravatar-default">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://blog.ba7lcy.com/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/">
+<meta name="twitter:title" content="使用 PAKKA (Windows zpaqfranz GUI) 备份">
+<meta name="twitter:description" content="在群里经常看到大佬们都在说 ZPAQ 来备份，研究了一下，GUI 版，够用就行 | 下载连接 | zpaq 手册页 | zpaqfranz &amp;hellip;">
+<meta name="twitter:image" content="https://blog.ba7lcy.com/gravatar-default">
+</head>
+
+<body>
+  <div class="head-top-line"></div>
+  <div class="header-box">
+    
+<div class="pisces">
+  <header class="header  ">
+    <div class="blog-header box-shadow-wrapper bg-color " id="header">
+      <div class="nav-toggle" id="nav_toggle">
+        <div class="toggle-box">
+          <div class="line line-top"></div>
+          <div class="line line-center"></div>
+          <div class="line line-bottom"></div>
+        </div>
+      </div>
+      <div class="site-meta">       
+        <div class="site-title">
+          
+            <a href="/" class="brand">
+              <span>BA7LCY的记事本</span>
+            </a>  
+          
+        </div>
+        
+          <p class="subtitle">大部分人不想长大，只是没法继续当一个小孩子罢了。</p>
+        
+      </div>
+      <nav class="site-nav" id="site_nav">
+        <ul id="nav_ul">
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/" target="_self">
+                  <i class="fa fa-home"></i> 首页
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/post" target="_self">
+                  <i class="fa fa-book"></i> 博客
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/archives" target="_self">
+                  <i class="fa fa-archive"></i> 归档
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/tags" target="_self">
+                  <i class="fa fa-tags"></i> 标签
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/links" target="_self">
+                  <i class="fa fa-address-book"></i> 友链
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/about" target="_self">
+                  <i class="fa fa-user"></i> 关于
+                </a>
+              
+            </li>
+          
+          
+            <li id="fa_search" class="nav-item">
+              <a href="javascript:void(0);">
+                <i class="fa fa-search"></i> <span class="language" data-lan="search">搜索</span>
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<script type="text/javascript"> 
+ 
+  let showNav = true;
+
+  let navToggle = document.querySelector('#nav_toggle'),
+  siteNav = document.querySelector('#site_nav');
+  
+  function navClick() {
+    let sideBar = document.querySelector('.sidebar');
+    let navUl = document.querySelector('#nav_ul');
+    navToggle.classList.toggle('nav-toggle-active');
+    siteNav.classList.toggle('nav-menu-active');
+    if (siteNav.classList.contains('nav-menu-active')) {
+      siteNav.style = "height: " + (navUl.children.length * 42) +"px !important";
+    } else {
+      siteNav.style = "";
+    }
+  }
+
+  navToggle.addEventListener('click',navClick);  
+</script>
+  </div>
+  <div class="main-continer">
+    
+    <div
+      class="section-layout pisces ">
+      <div class="section-layout-wrapper">
+        
+
+<div class="sidebar">
+  
+    <div class="sidebar-box box-shadow-wrapper bg-color right-motion" id="sidebar">
+      
+        <div class="post-list-sidebar">
+          <div class="sidebar-title">
+            <span id="tocSideBar" class="sidebar-title-item sidebar-title-active language" data-lan="index">文章目录</span>
+            <span id="metaSideBar" class="sidebar-title-item language" data-lan="preview">站点概览</span>
+          </div>
+        </div>
+      
+      <div class="sidebar-body pisces" id="sidebar_body">
+        
+          
+            <div class="post-side-meta" id="post_side_meta">
+              
+<div class="sidebar-wrapper box-shadow-wrapper bg-color">
+  <div class="sidebar-item">
+    <img class="site-author-image right-motion" src="/images/avatar.png"/>
+    <p class="site-author-name">BA7LCY</p>
+    
+  </div>
+  <div class="sidebar-item side-item-stat right-motion">
+    <div class="sidebar-item-box">
+      <a href="/archives/">
+        
+        <span class="site-item-stat-count">81</span>
+        <span class="site-item-stat-name language" data-lan="article">文章</span>
+      </a>
+    </div>
+    <div class="sidebar-item-box">
+      <a href="/tags/">
+        <span class="site-item-stat-count">72</span>
+        <span class="site-item-stat-name language" data-lan="tag">标签</span>
+      </a>
+    </div>
+  </div>
+  
+    
+      <div class="sidebar-item">
+        <span class="site-item-rss">
+            <i class="fa fa-rss"></i>
+            <a href="https://blog.ba7lcy.com/atom.xml" target="_blank">RSS</a>
+        </span>
+      </div>
+    
+  
+  
+
+
+
+</div>
+            </div>
+            <div class="post-toc sidebar-body-active" id="post_toc" style="opacity: 1;">
+              <div class="toc-box right-motion">
+  <div class="toc-wrapper auto-number auto"
+    id="toc_wrapper">
+    <ul class="markdownIt-TOC"><li><a href="#基础用法">基础用法</a><ul><li><a href="#文件夹压缩">文件夹压缩</a></li><li><a href="#文件添加到-zpaq">文件添加到 ZPAQ</a></li><li><a href="#解压文件夹">解压文件夹</a></li><li><a href="#单一文件">单一文件</a></li><li><a href="#分卷压缩">分卷压缩</a></li><li><a href="#向分卷压缩包添加文件">向分卷压缩包添加文件</a></li><li><a href="#备份多个文件夹到-zpaq">备份多个文件夹到 zpaq</a></li></ul></li><li><a href="#软件翻译">软件翻译</a><ul><li><a href="#以下使用-gemini-翻译绝大部分没实操过绝大部分没实操过绝大部分没实操过">以下使用 Gemini 翻译，绝大部分没实操过！绝大部分没实操过！绝大部分没实操过！</a></li><li><a href="#standard-选项卡内的项目">Standard 选项卡内的项目：</a></li><li><a href="#advanced-选项卡内的项目">Advanced 选项卡内的项目：</a></li><li><a href="#selection选项卡内的项目">Selection选项卡内的项目：</a></li><li><a href="#sfx选项卡内的项目">SFX选项卡内的项目：</a></li><li><a href="#external选项卡内的项目">External选项卡内的项目：</a></li><li><a href="#backup选项卡内的项目">Backup选项卡内的项目：</a></li><li><a href="#image-选项卡内的项目">Image 选项卡内的项目：</a></li><li><a href="#settings-选项卡内的项目">Settings 选项卡内的项目：</a></li><li><a href="#backup-选项卡内的项目">Backup 选项卡内的项目：</a></li><li><a href="#右键压缩包里面文件-选项卡内的项目">右键压缩包里面文件 选项卡内的项目：</a></li><li><a href="#文件或文件夹">+++ 文件或文件夹 +++</a></li><li><a href="#版本">+++ 版本 +++</a></li><li><a href="#显示隐藏">+++ 显示/隐藏 +++</a></li><li><a href="#选项">+++ 选项 +++</a></li><li><a href="#特殊">+++ 特殊 +++</a></li></ul></li></ul>
+  </div>
+</div>
+
+<script>
+
+  let lastTop = 0, lList = [], hList = [], postBody, lastIndex = -1;
+  let active = 'active-show', activeClass = 'active-current';
+  let tocWrapper = document.querySelector('#toc_wrapper');
+  let tocContent = tocWrapper.children[0];
+  let autoNumber = tocWrapper && tocWrapper.classList.contains('auto-number');
+
+  function addTocNumber(elem, deep) {
+    if (!elem) {
+      return;
+    }
+    let prop = elem.__proto__;
+
+    if (prop === HTMLUListElement.prototype) {
+      for (let i = 0; i < elem.children.length; i++) {
+        addTocNumber(elem.children[i], deep + (i + 1) + '.');
+      }
+    } else if (prop === HTMLLIElement.prototype) {
+      // 保存li元素
+      if (elem.children[0] && elem.children[0].__proto__ === HTMLAnchorElement.prototype) {
+        lList.push(elem);
+      }
+      for (let i = 0; i < elem.children.length; i++) {
+        let cur = elem.children[i];
+        if (cur.__proto__ === HTMLAnchorElement.prototype) {
+          if (autoNumber) {
+            cur.text = deep + ' ' + cur.text;
+          }
+        } else if (cur.__proto__ === HTMLUListElement.prototype) {
+          addTocNumber(cur, deep);
+        }
+      }
+    }
+  }
+
+  function removeParentActiveClass() {
+    let parents = tocContent.querySelectorAll('.' + active)
+    parents.forEach(function (elem) {
+      elem.classList.remove(active);
+    });
+  }
+
+  function addActiveClass(index) {
+    if (index >= 0 && index < hList.length) {
+      lList[index].classList.add(activeClass);
+    }
+  }
+
+  function removeActiveClass(index) {
+    if (index >= 0 && index < hList.length) {
+      lList[index].classList.remove(activeClass);
+    }
+  }
+
+  function addActiveLiElemment(elem, parent) {
+    if (!elem || elem === parent) {
+      return;
+    } else {
+      if (elem.__proto__ === HTMLLIElement.prototype) {
+        elem.classList.add(active);
+      }
+      addActiveLiElemment(elem.parentElement, parent);
+    }
+  }
+
+  function showToc() {
+    if (tocWrapper) {
+      postBody = document.querySelector('#post_body');
+      for (let i = 0; i < postBody.children.length; i++) {
+        if (postBody.children[i].__proto__ === HTMLHeadingElement.prototype) {
+          hList.push(postBody.children[i]);
+        }
+      }
+      if (tocWrapper.classList.contains('compress')) {
+        tocContent.classList.add('closed');
+      } else if (tocWrapper.classList.contains('no_compress')) {
+        tocContent.classList.add('expanded');
+      } else {
+        if (hList.length > 10) {
+          active = 'active-hidden'
+          tocContent.classList.add('closed');
+        } else {
+          tocContent.classList.add('expanded');
+        }
+      }
+    }
+  }
+
+  (function () {
+    // 处理不是从#一级标题开始目录
+    if (tocContent.children.length === 1 && tocContent.children[0].__proto__ === HTMLLIElement.prototype) {
+      let con = tocContent.children[0].children[0];
+      tocContent.innerHTML = con.innerHTML;
+    }
+    let markdownItTOC = document.querySelector('.markdownIt-TOC');
+    let innerHeight = window.innerHeight;
+    markdownItTOC.style = `max-height: ${innerHeight - 80 > 0 ? innerHeight - 80 : innerHeight}px`
+    addTocNumber(tocContent, '');
+  })();
+
+  document.addEventListener('scroll', function (e) {
+    if (lList.length <= 0) {
+      return;
+    }
+    let scrollTop = document.scrollingElement.scrollTop + 10;
+    let dir;
+
+    if (lastTop - scrollTop > 0) {
+      dir = 'up';
+    } else {
+      dir = 'down';
+    }
+
+    lastTop = scrollTop;
+    if (scrollTop <= 0) {
+      if (lastIndex >= 0 && lastIndex < hList.length) {
+        lList[lastIndex].classList.remove(activeClass);
+      }
+      return;
+    }
+
+    let current = 0, hasFind = false;
+    for (let i = 0; i < hList.length; i++) {
+      if (hList[i].offsetTop > scrollTop) {
+        current = i;
+        hasFind = true;
+        break;
+      }
+    }
+    if (!hasFind && scrollTop > lList[lList.length - 1].offsetTop) {
+      current = hList.length - 1;
+    } else {
+      current--;
+    }
+    if (dir === 'down') {
+      if (current > lastIndex) {
+        addActiveClass(current);
+        removeActiveClass(lastIndex)
+        lastIndex = current;
+        removeParentActiveClass();
+        lList[current] && addActiveLiElemment(lList[current].parentElement, tocContent);
+      }
+    } else {
+      if (current < lastIndex) {
+        addActiveClass(current);
+        removeActiveClass(lastIndex);
+        lastIndex = current;
+        removeParentActiveClass();
+        lList[current] && addActiveLiElemment(lList[current].parentElement, tocContent);
+      }
+    }
+  });
+
+
+  window.addEventListener('load', function () {
+    showToc();
+    document.querySelector('#sidebar').style = 'display: block;';
+    tocWrapper.classList.add('toc-active');
+    setTimeout(function () {
+      if ("createEvent" in document) {
+        let evt = document.createEvent("HTMLEvents");
+        evt.initEvent("scroll", false, true);
+        document.dispatchEvent(evt);
+      }
+      else {
+        document.fireEvent("scroll");
+      }
+    }, 500)
+  })
+
+</script>
+            </div>
+          
+        
+      </div>
+    </div>
+  
+</div>
+<script>
+  const SIDEBAR_TITLE_ACTIVE = 'sidebar-title-active';
+  const SIDEBAR_BODY_ACTIVE = 'sidebar-body-active';
+  const SLIDE_UP_IN = 'slide-up-in';
+
+  let sidebar = document.querySelector('#sidebar'),
+  tocSideBar = document.querySelector('#tocSideBar'),
+  metaSideBar = document.querySelector('#metaSideBar'),
+  postToc = document.querySelector('#post_toc'),
+  postSiteMeta = document.querySelector('#post_side_meta'),
+  sidebarTitle = document.querySelector('.sidebar-title'),
+  sidebarBody = document.querySelector('#sidebar_body');
+
+  tocSideBar && tocSideBar.addEventListener('click', (e) => {
+    toggleSidebar(e);
+  });
+
+  metaSideBar && metaSideBar.addEventListener('click', (e) => {
+    toggleSidebar(e);
+  });
+
+  function toggleSidebar(e) {
+    let currentTitle = document.querySelector("."+SIDEBAR_TITLE_ACTIVE);
+    if (currentTitle == e.srcElement) {
+      return ;
+    }
+    let current, showElement, hideElement;
+    if (e.srcElement == metaSideBar) {
+      showElement = postSiteMeta;
+      hideElement = postToc;
+    } else if (e.srcElement == tocSideBar){
+      showElement = postToc;
+      hideElement = postSiteMeta;
+    }
+    currentTitle.classList.remove(SIDEBAR_TITLE_ACTIVE);
+    e.srcElement.classList.add(SIDEBAR_TITLE_ACTIVE);
+
+    jQuery.Velocity(hideElement, 'stop');
+    jQuery.Velocity(hideElement, 'transition.slideUpOut', {
+      display: 'none',
+      duration: 200,
+      complete: function () {
+        jQuery.Velocity(showElement, 'transition.slideDownIn', {
+          duration: 200
+        });
+      }
+    })
+    hideElement.classList.remove(SIDEBAR_BODY_ACTIVE);
+    showElement.classList.add(SIDEBAR_BODY_ACTIVE);
+  }
+
+  postToc && postToc.addEventListener('transitionend', function() {
+    this.classList.remove(SLIDE_UP_IN);
+  });
+
+  if (sidebarBody) {
+    if (sidebarBody.classList.contains('pisces') || sidebarBody.classList.contains('gemini')) {
+      let hasFix = false;
+      let scrollEl = document.querySelector('.main-continer');
+      let limitTop = document.querySelector('#nav_ul').children.length * 42 + 162;
+      window.addEventListener('scroll', function(e) {
+        if (document.scrollingElement.scrollTop >= limitTop) {
+          if (!hasFix) {
+            sidebar.classList.add('sidebar-fixed');
+            hasFix = true;
+          }
+        } else {
+          if (hasFix) {
+            sidebar.classList.remove('sidebar-fixed');
+            hasFix = false;
+          }
+        }
+      });
+    }
+  }
+  
+</script>
+        <div class="section-box box-shadow-wrapper">
+          <div class="section bg-color post post-page">
+            <section class="post-header">
+  <h1 class="post-title">
+    <a class="post-title-link" href="/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/"> 使用 PAKKA (Windows zpaqfranz GUI) 备份 </a>
+  </h1>
+  <div class="post-meta">
+    
+    <span class="meta-item pc-show">
+      <i class="fa fa-calendar-o"></i>
+      <span class="language" data-lan="publish">发布于</span>
+      <span class="publish-time" data-t="2025-05-13T15:21:40+08:00">2025-05-13</span>
+      <span class="post-meta-divider pc-show">|</span>
+    </span>
+    
+    <span class="meta-item">
+      <i class="fa fa-folder-o"></i>
+      <span class="pc-show language" data-lan="category-in">标签:</span>
+       
+      <a href="/tag/windows/"> <span>Windows</span> </a>、   
+      <a href="/tag/zpaq/"> <span>ZPAQ</span> </a>、   
+      <a href="/tag/Yc0GEjDZD/"> <span>备份工具</span> </a>、   
+      <a href="/tag/zpaqfranz/"> <span>zpaqfranz</span> </a>、   
+      <a href="/tag/tag-YM7FFt/">
+        <span>备份</span>
+      </a>
+       
+    </span>
+    <span class="post-meta-divider">|</span>
+    
+    <span class="meta-item">
+      <i class="fa fa-clock-o"></i>
+      <span
+        >29<span class="language" data-lan="minute"
+          >分钟</span
+        ></span
+      >
+    </span>
+    <span class="meta-item">
+      <span class="post-meta-divider">|</span>
+      <i class="fa fa-file-word-o"></i>
+      <span
+        >17905<span class="pc-show language" data-lan="words"
+          >字数</span
+        ></span
+      >
+    </span>
+    
+  </div>
+</section>
+
+            <div class="post-body next-md-body" id="post_body">
+              <blockquote>
+<p>在群里经常看到大佬们都在说 ZPAQ 来备份，研究了一下，GUI 版，够用就行</p>
+</blockquote>
+<p>| <a href="https://mattmahoney.net/dc/zpaq.html">下载连接</a> | <a href="https://mattmahoney.net/dc/zpaqdoc.html">zpaq 手册页</a> | <a href="https://github.com/fcorbelli/zpaqfranz">zpaqfranz</a> | <a href="http://www.francocorbelli.it/pakka/build/latest/pakka_latest.zip">PAKKA (Windows zpaqfranz GUI)</a></p>
+<h1 id="基础用法">基础用法</h1>
+<h3 id="文件夹压缩">文件夹压缩</h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747142666783.jpg" alt="" /></p>
+<h3 id="文件添加到-zpaq">文件添加到 ZPAQ</h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747142970598.jpg" alt="" /></p>
+<h3 id="解压文件夹">解压文件夹</h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747146061963.jpg" alt="" /></p>
+<h3 id="单一文件">单一文件</h3>
+<p>目前提取单一文件名带中文会乱码，提取失败<br />
+<img src="https://blog.ba7lcy.com/post-images/1747148964093.jpg" alt="" /></p>
+<h3 id="分卷压缩">分卷压缩</h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747220411461.jpg" alt="" /></p>
+<h3 id="向分卷压缩包添加文件">向分卷压缩包添加文件</h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747220492432.jpg" alt="" /></p>
+<h3 id="备份多个文件夹到-zpaq">备份多个文件夹到 zpaq</h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747220980768.jpg" alt="" /></p>
+<h1 id="软件翻译">软件翻译</h1>
+<h3 id="以下使用-gemini-翻译绝大部分没实操过绝大部分没实操过绝大部分没实操过"><strong>以下使用 Gemini 翻译，<span style="color: red;">绝大部分没实操过！绝大部分没实操过！绝大部分没实操过！</span></strong></h3>
+<p><img src="https://blog.ba7lcy.com/post-images/1747124223773.png" alt="" /><br />
+<img src="https://blog.ba7lcy.com/post-images/1747124315167.jpg" alt="" /></p>
+<ul>
+<li><strong>File name&hellip;</strong> -&gt; “Select filename by dialog” (通过对话框选择文件名)</li>
+<li><strong>Password</strong> -&gt; “Optional encryption password” (您可以选择性地在这里输入一个密码来加密您的压缩包。)</li>
+<li><strong>To&hellip;</strong> -&gt; 到&hellip; / 目标&hellip;</li>
+<li><strong>Find</strong> -&gt; 查找</li>
+<li><strong>Replace</strong> -&gt; 替换</li>
+<li><strong>Force</strong> -&gt;  “Always add file, do NOT test size and timestamp” (总是添加文件，不测试大小和时间戳)<br />
+当您在添加文件到压缩包时，如果勾选了 “Force” 选项，PAKKA (调用 zpaqfranz) 会强制将您指定的文件添加到压缩包中，而不会去检查文件的大小和时间戳是否与压缩包中可能已有的同名文件相符，或者是否需要跳过添加。它绕过了基于大小和时间戳的常规判断，确保文件被处理和添加到归档。</li>
+<li><strong>Verbose</strong> -&gt;  “Show more infos during the run” (在运行时显示更多信息)<br />
+当您勾选了 “Verbose” 选项后，PAKKA（通过 zpaqfranz）在执行压缩、解压缩等操作时，会显示更详细的输出信息。这些信息可能包括正在处理的文件、进度细节、状态报告等，通常比默认模式下的输出更为丰富。</li>
+<li><strong>Longpath (&gt;255)</strong> -&gt;  “Enable support for PATHS (aka: folders) longer  than 255 chars” (启用对长度超过 255 个字符的路径（即文件夹）的支持)。<br />
+当您勾选了 “Longpath (&gt;255)” 选项后，PAKKA（通过 zpaqfranz）将能够正确识别和处理文件或文件夹路径长度超过 255 个字符的情况。在某些操作系统（尤其是旧版本的 Windows 或未启用长路径支持时），处理长路径可能会遇到问题，启用此选项可以确保程序能够访问和归档这些位于深层目录结构中的文件。</li>
+<li><strong>Ignore free space</strong> -&gt; “Skip space test” (跳过空间测试)。<br />
+当您勾选了 “Ignore free space” 选项后，PAKKA（通过 zpaqfranz）在执行诸如创建压缩包或提取文件等需要占用磁盘空间的操作时，将不会执行检查以确认目标位置是否有足够的空闲磁盘空间。通常，程序会进行此项检查来避免因空间不足导致操作失败，但勾选此选项会跳过该检查。</li>
+<li><strong>Multithread read</strong> -&gt;  “Use Multithread” (使用多线程)。<br />
+当您勾选了 “Multithread read” 选项后，PAKKA（通过 zpaqfranz）在执行读取数据的操作时（例如读取需要压缩的源文件，或读取需要解压缩的 ZPAQ 压缩包文件），会使用多线程技术。<br />
+使用多线程可以让程序同时处理数据的不同部分读取，在拥有多个 CPU 核心的计算机上，这通常可以更有效地利用系统资源，加快读取数据的速度，从而有助于提升整个压缩或解压缩任务的执行效率。</li>
+<li><strong>All</strong> -&gt; 全部</li>
+<li><strong>Until</strong> -&gt; 直到</li>
+<li><strong>Log&hellip;</strong> -&gt; 日志&hellip;</li>
+<li><strong>Debug</strong> -&gt; 调试</li>
+<li><strong>OK</strong> -&gt; 确定</li>
+<li><strong>Exit</strong> -&gt; 退出</li>
+</ul>
+<h3 id="standard-选项卡内的项目"><strong>Standard 选项卡内的项目：</strong></h3>
+<ul>
+<li><strong>Method</strong> -&gt; “Compression level” (压缩级别)<br />
+压缩级别通常决定了压缩算法的强度和耗时：级别越高，压缩率可能越高，但压缩和解压缩所需的时间和计算资源也越多。注意 (Note): zpaqfranz 在压缩级别 1 到 4 中，有一个特性是它不会试图去收缩（即进一步压缩）不可压缩的数据 (uncompressable data)。不可压缩数据通常指那些本身已经非常随机或已经经过高效压缩的数据，例如 JPEG 图片、MP3 音频、视频文件或加密数据等。在这些级别下，zpaqfranz 会快速识别这类数据并跳过耗时的压缩尝试，从而在处理混合类型文件时提高速度。对于可压缩的数据，这些级别仍然会进行压缩。</li>
+<li><strong>1 (DEFAULT)</strong> -&gt; 1 (默认)</li>
+<li><strong>zpaq 7.15 mode</strong> -&gt;  “Run just like ancient zpaq 7.15” (运行起来就像旧的 zpaq 7.15 版本一样)。<br />
+当您勾选了 “zpaq 7.15 mode” 选项后，zpaqfranz 将会模拟或采用原版 ZPAQ 7.15 版本的行为模式来执行操作。这个模式主要是为了确保与使用特定旧版本 (ZPAQ 7.15) 创建的压缩包的兼容性，或者在需要其特定旧版本行为时使用。</li>
+<li><strong>Store file hash</strong> -&gt;“Choose hasher” (选择哈希算法/哈希器)<br />
+“Store file hash” 复选框（通常默认是勾选的，或者旁边的设置表示启用该功能）表示在将文件添加到压缩包时，会计算并存储每个文件的哈希值。<br />
+旁边的下拉菜单（例如图片中显示的是 “XXHASH (DEFAULT)”）则允许您选择用于计算这些哈希值的具体算法（即“哈希器”）。XXHASH 是一种以速度著称的哈希算法，并且是默认选项。<br />
+存储文件哈希对于 ZPAQ 的核心功能——重复数据删除 (Deduplication) 至关重要。通过哈希值，ZPAQ 能够识别相同的数据块或文件，从而避免存储重复内容，极大地提高压缩率。哈希值也可以用于将来的文件完整性检查 (Integrity checking)。下拉菜单就是让您选择使用哪种哈希算法来完成这个任务。</li>
+<li><strong>XXHASH (DEFAULT)</strong> -&gt; XXHASH (默认)</li>
+<li><strong>Test after add</strong> -&gt; “Do test” (执行测试)<br />
+当您勾选了 “Test after add” 选项后，PAKKA（通过 zpaqfranz）会在文件成功添加到压缩包之后，立即对这些刚写入的数据进行完整性验证。这个测试旨在确认数据在压缩和写入过程中没有发生错误或损坏，确保添加到压缩包中的数据是正确且完整的。</li>
+<li><strong>Verify after add</strong> -&gt;  “Do verify” (执行验证).<br />
+当您勾选了 “Verify after add” 选项后，PAKKA（通过 zpaqfranz）会在文件成功添加到压缩包之后，对这些刚写入的数据执行一个验证过程。这个验证旨在确认数据已正确地存储在压缩包内，作为一种额外的完整性检查。虽然与“添加后测试”功能相似，它们可能执行不同类型或级别的检查。</li>
+<li><strong>Multipart archive</strong> -&gt; “Multipart” (分卷)<br />
+当您勾选了 “Multipart archive” 复选框后，zpaqfranz 在创建压缩包时会将其分割成多个独立的文件（通常称为“分卷”或“卷”）。</li>
+<li><strong>Chunked archive</strong> -&gt;  “Multipart fixed size” (固定大小分卷 / 固定大小分块分卷)<br />
+当您勾选了 “Chunked archive” 选项并可能在旁边的输入框中设置一个大小值（例如内部数据块大小或由此决定的分卷大小）后，zpaqfranz 创建的压缩包将采用一种基于固定大小的数据块（chunks）来组织其内部结构。</li>
+<li><strong>1-Level home</strong> -&gt;  “Make different archive for 1-level folder” (为一级文件夹创建不同的压缩包)<br />
+当您勾选了 “1-Level home” 选项后，如果您选择了多个文件夹作为源文件进行压缩，PAKKA（通过 zpaqfranz）将不会把所有内容都放到同一个压缩包里。而是会为每一个您选择的、位于最顶层（一级）的文件夹，分别创建一个独立的 ZPAQ 压缩包。这种模式对于按源文件夹组织独立的归档文件非常有用。</li>
+<li><strong>Store Win date</strong> -&gt; “Store windate too” (也存储 Windows 日期)<br />
+当您勾选了 “Store Win date” 选项后，PAKKA（通过 zpaqfranz）在将文件添加到压缩包中时，会把这些文件在 Windows 操作系统下的日期和时间戳信息一并存储到压缩包的元数据里。这确保了在将来从 ZPAQ 压缩包中恢复文件时，能够保留原始文件的 Windows 日期属性，如创建日期、修改日期等。<br />
+ZPAQ 格式本身支持存储文件日期和属性，这个选项是特指存储Windows 系统特有的日期格式或额外日期信息。</li>
+<li><strong>Stdout</strong> -&gt; “Make a stdout-compatible archive” (创建一个标准输出兼容的压缩包 / 使压缩包兼容标准输出)<br />
+当您勾选了 “Stdout” 选项后，PAKKA（通过 zpaqfranz）将不会把生成的 ZPAQ 压缩数据写入到您在“文件名”字段中指定的那个文件中。相反，它会将压缩后的数据直接输出到标准输出流 (Standard Output)。<br />
+标准输出兼容的特性主要在命令行环境中非常有用，允许您使用管道 (|) 将压缩数据直接发送给其他命令进行处理，或者使用重定向 (&gt;) 将数据直接保存到指定文件。在 GUI 环境下使用此选项，通常表示不保存文件，而是以数据流形式处理压缩结果。</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747132643526.jpg" alt="" /></p>
+<h3 id="advanced-选项卡内的项目"><strong>Advanced 选项卡内的项目：</strong></h3>
+<ul>
+<li><strong>VSS (Volume Shadow Service)</strong> -&gt; VSS (卷影复制服务)</li>
+<li><strong>Use Alternate Data Stream</strong> -&gt; 使用备用数据流</li>
+<li><strong>CPU Threads</strong> -&gt; CPU 线程数 (旁边是设置数值的输入框/下拉菜单)</li>
+<li><strong>Fragment size</strong> -&gt; 片段大小 (旁边是设置数值的输入框/下拉菜单)</li>
+<li><strong>Touch</strong> -&gt; Touch (触摸/更新时间戳相关选项，具体含义需查阅文档或测试)</li>
+<li><strong>No deduplication</strong> -&gt; 不进行重复数据删除</li>
+<li><strong>Force UTC time</strong> -&gt; 强制使用 UTC 时间</li>
+<li><strong>Collision</strong> -&gt; 冲突 (可能与哈希冲突处理有关)</li>
+<li><strong>Kill</strong> -&gt; 删除 (通常指从归档中删除文件)</li>
+<li><strong>Zero</strong> -&gt; 归零 / 清零 (具体操作含义需查阅文档)</li>
+<li><strong>Paranoid</strong> -&gt; 偏执模式 (进行非常彻底的检查)</li>
+<li><strong>Zero-fill</strong> -&gt; 零填充 (用零填充数据)</li>
+<li><strong>0-bytes-long</strong> -&gt; 零字节长 / 长度为 0 字节 (处理或识别长度为 0 的文件)</li>
+<li><strong>Version timestamp</strong> -&gt; 版本时间戳 (旁边是日期和时间输入框)</li>
+<li><strong>Version comment</strong> -&gt; 版本注释 (旁边是输入框)</li>
+<li><strong>Block size</strong> -&gt; 块大小 (旁边是设置数值的输入框/下拉菜单)</li>
+<li><strong>I/O buffer</strong> -&gt;  “Size of the l0 buffer” (l0 缓冲区大小)<br />
+通过这个设置（通常是一个输入框或下拉菜单），您可以指定 zpaqfranz 在进行文件读取（输入）和写入（输出）操作时使用的内存缓冲区的大小。<br />
+这个缓冲区是程序处理数据时临时存放数据的地方。<br />
+您可以输入不同的数值来设置缓冲区大小，例如：4K (4 千字节), 1M (1 兆字节), 65536 (65536 字节，即 64K) 等。<br />
+适当调整 I/O 缓冲区大小可能会影响程序的性能，较大的缓冲区有时能减少磁盘读写次数，但同时也会占用更多的系统内存。选择合适的大小取决于您的系统资源和文件类型。</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747133054543.jpg" alt="" /></p>
+<h3 id="selection选项卡内的项目"><strong>Selection选项卡内的项目：</strong></h3>
+<ul>
+<li><strong>Selection</strong> -&gt; 选择/筛选 (此选项卡用于选择或过滤要包含/排除的文件)</li>
+</ul>
+<p>顶部复选框：</p>
+<ul>
+<li><strong>Force .zfs</strong> -&gt; 强制 .zfs (可能与 ZFS 文件系统或特定处理方式有关)</li>
+<li><strong>No QNAP</strong> -&gt; 排除 QNAP (不处理 QNAP 设备相关的文件/路径)</li>
+<li><strong>Force Windows</strong> -&gt; 强制 Windows (可能与 Windows 特定路径或行为有关)</li>
+<li><strong>XLS</strong> -&gt; XLS (可能指处理 .xls 文件或相关选项)</li>
+</ul>
+<p>大小和日期筛选：</p>
+<ul>
+<li><strong>Minsize</strong> -&gt; 最小大小 (旁边是输入数值和单位的输入框)</li>
+<li><strong>Maxsize</strong> -&gt; 最大大小 (旁边是输入数值和单位的输入框)</li>
+<li><strong>Date from</strong> -&gt; 日期从 (旁边是日期输入框，用于设置起始日期)</li>
+<li><strong>Date to</strong> -&gt; 日期到 (旁边是日期输入框，用于设置结束日期)</li>
+</ul>
+<p>过滤规则区域 (NOT, ONLY, ALWAYS 行为)：</p>
+<ul>
+<li><strong>NOT</strong> -&gt; 不包含 (在此行添加的规则指定哪些文件或路径应该被排除)
+<ul>
+<li><strong>+</strong> -&gt; 添加规则</li>
+<li><strong>-</strong> -&gt; 移除规则</li>
+<li>(旁边是输入要排除的模式/路径的输入框，以及选择匹配类型（如通配符、正则等）的下拉菜单)</li>
+</ul>
+</li>
+<li><strong>ONLY</strong> -&gt; 仅包含 (在此行添加的规则指定哪些文件或路径是唯一应该包含的，其他都排除)
+<ul>
+<li><strong>+</strong> -&gt; 添加规则</li>
+<li><strong>-</strong> -&gt; 移除规则</li>
+<li>(旁边是输入要仅包含的模式/路径的输入框，以及选择匹配类型（如通配符、正则等）的下拉菜单)</li>
+</ul>
+</li>
+<li><strong>ALWAYS</strong> -&gt; 总是包含 (在此行添加的规则指定哪些文件或路径无论如何都应该包含，即使它们被 NOT 规则排除)
+<ul>
+<li><strong>+</strong> -&gt; 添加规则</li>
+<li><strong>-</strong> -&gt; 移除规则</li>
+<li>(旁边是输入要总是包含的模式/路径的输入框，以及选择匹配类型（如通配符、正则等）的下拉菜单)</li>
+</ul>
+</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747133198870.jpg" alt="" /></p>
+<h3 id="sfx选项卡内的项目"><strong>SFX选项卡内的项目：</strong></h3>
+<ul>
+<li><strong>SFX</strong> -&gt; 自解压 (Self-extracting archive)</li>
+</ul>
+<p>顶部复选框：</p>
+<ul>
+<li><strong>Self extraction</strong> -&gt; 自解压 (勾选此项以创建可执行的自解压文件)</li>
+<li><strong>SFX force</strong> -&gt; SFX 强制 (可能是在创建自解压文件时强制执行某些操作或绕过检查)</li>
+</ul>
+<p>自解压过滤规则区域 (SFX NOT, SFX ONLY 行为)：</p>
+<ul>
+<li>
+<p><strong>SFX NOT</strong> -&gt; SFX 不包含 (在此行添加的规则可能用于指定自解压程序在执行时<em>不</em>应处理或提取哪些文件/路径)</p>
+<ul>
+<li><strong>+</strong> -&gt; 添加规则 (添加新的排除规则)</li>
+<li><strong>-</strong> -&gt; 移除规则 (移除选定的排除规则)</li>
+<li>(旁边是输入要排除的模式/路径的输入框，以及选择匹配类型（如通配符、正则等）的下拉菜单)</li>
+</ul>
+</li>
+<li>
+<p><strong>SFX ONLY</strong> -&gt; SFX 仅包含 (在此行添加的规则可能用于指定自解压程序在执行时<em>只</em>应处理或提取哪些文件/路径)</p>
+<ul>
+<li><strong>+</strong> -&gt; 添加规则 (添加新的仅包含规则)</li>
+<li><strong>-</strong> -&gt; 移除规则 (移除选定的仅包含规则)</li>
+<li>(旁边是输入要仅包含的模式/路径的输入框，以及选择匹配类型（如通配符、正则等）的下拉菜单)</li>
+</ul>
+</li>
+<li>
+<p><strong>SFX TO</strong> -&gt; SFX 到 / 自解压到 (旁边的输入框用于指定自解压文件运行后的<strong>默认或强制提取目标路径</strong>)</p>
+</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747133300694.jpg" alt="" /></p>
+<h3 id="external选项卡内的项目"><strong>External选项卡内的项目：</strong></h3>
+<ul>
+<li><strong>External</strong> -&gt; 外部 (此选项卡可能与外部工具、验证或操作有关)</li>
+</ul>
+<p>复选框和相关选项：</p>
+<ul>
+<li><strong>Hashdeep</strong> -&gt; Hashdeep (一种外部文件哈希和审计工具的名称)</li>
+<li><strong>Checktxt (MD5)</strong> -&gt; Checktxt (MD5) (一个验证工具或功能，可能使用 MD5 哈希算法)</li>
+<li><strong>Checktxt to file</strong> -&gt; Checktxt 到文件 (勾选并指定文件名，将 Checktxt 的输出保存到文件)
+<ul>
+<li>(旁边是输入文件路径的输入框)</li>
+</ul>
+</li>
+<li><strong>Fasttxt</strong> -&gt; Fasttxt (可能是一个更快的验证工具或功能)</li>
+<li><strong>Fasttxt verify</strong> -&gt; Fasttxt 验证 (勾选此项以执行 Fasttxt 验证)</li>
+<li><strong>2nd copy</strong> -&gt; 第二份副本 (可能与创建压缩包的第二份副本有关)</li>
+<li><strong>Freeze (&hellip;if bigger than)</strong> -&gt; 冻结 (&hellip;如果大于) (勾选此项并设置大小。可能表示如果归档更新大小超过指定值，则“冻结”该版本或执行特定处理)
+<ul>
+<li>(旁边是输入大小数值的输入框)</li>
+</ul>
+</li>
+<li><strong>move to folder&hellip;</strong> -&gt; 移动到文件夹&hellip; (一个操作或选项，用于将文件移动到指定文件夹)
+<ul>
+<li>(旁边是选择或输入文件夹路径的输入框)</li>
+</ul>
+</li>
+<li><strong>Write a second copy in</strong> -&gt; 在&hellip;中写入第二个副本 (勾选此项并在旁边的输入框中指定一个文件夹路径，将压缩包的第二个副本写入到该文件夹)
+<ul>
+<li>(旁边是输入文件夹路径的输入框)</li>
+</ul>
+</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747133390342.jpg" alt="" /></p>
+<h3 id="backup选项卡内的项目"><strong>Backup选项卡内的项目：</strong></h3>
+<p>复选框：</p>
+<ul>
+<li><strong>Make a backup (hardened multipart)</strong> -&gt; “Run an hardened multipart archive” (运行一个加固分卷归档 / 执行加固分卷归档操作)<br />
+当您勾选了 “Make a backup (hardened multipart)” 选项后，您将启用并选择执行创建“加固分卷”类型压缩包的备份任务。这是一种专门的备份模式，旨在提供额外的数据保护或更稳健的分卷管理，适用于对备份可靠性要求更高的场景。</li>
+<li><strong>Store XXH3 (instead of MD5)</strong> -&gt; “Store (inside the backup index file) XXH3 instead of MD5 (faster)” (在备份索引文件中存储 XXH3 代替 MD5（更快）)<br />
+当您勾选了 “Store XXH3 (instead of MD5)” 选项后，程序在创建备份时，将在生成的备份索引文件内部，使用 XXH3 哈希算法来计算和存储相关的哈希信息，而不再使用 MD5 算法。XXH3 是一种比 MD5 更快的哈希算法，用于确保备份索引的完整性和效率。</li>
+</ul>
+<p>按钮：</p>
+<ul>
+<li>
+<p><strong>Take the backup</strong> -&gt;  “Run directly the backup” (直接运行备份)<br />
+当您在“Backup”（备份）选项卡或主界面中配置好所有相关的备份选项后，点击 “Take the backup” 这个按钮，程序将立即开始执行您所设定的备份操作。它是启动备份过程的触发按钮。<br />
+<img src="https://blog.ba7lcy.com/post-images/1747138800061.jpg" alt="" /><br />
+<strong>C: 选项卡内的项目：</strong></p>
+</li>
+<li>
+<p><strong>C:</strong> -&gt; C: (此选项卡用于配置 C 盘的备份)</p>
+</li>
+</ul>
+<p>复选框：</p>
+<ul>
+<li><strong>Frugal (Exclude Windows, %programfiles% and %temp%)</strong> -&gt; 节俭模式 (排除 Windows, %programfiles% 和 %temp%) (勾选此项以启用“节俭”备份模式，会自动排除 Windows 系统文件夹、程序文件目录和临时文件目录等非必要文件)</li>
+<li><strong>Include Windows folder in backup</strong> -&gt; 在备份中包含 Windows 文件夹 (勾选此项以明确将 Windows 文件夹包含在备份中)</li>
+<li><strong>All (Get everything (except swapfile))</strong> -&gt; 全部 (获取所有文件 (除了 swapfile)) (勾选此项以尝试备份 C 盘上的所有文件，但会排除页面文件 swapfile)</li>
+<li><strong>Verbose</strong> -&gt; 详细输出 (勾选此项以在备份过程中显示详细信息)</li>
+</ul>
+<p>按钮：</p>
+<ul>
+<li><strong>Take the C: backup</strong> -&gt; 执行 C: 盘备份 / 进行 C: 盘备份 (点击此按钮开始执行对 C 盘的备份操作)</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747139200240.jpg" alt="" /></p>
+<h3 id="image-选项卡内的项目"><strong>Image 选项卡内的项目：</strong></h3>
+<p>复选框：</p>
+<ul>
+<li><strong>Take a sector-level image of this drive</strong> -&gt; “Do a sector-level image of a drive (everything, allocated or not)” (执行此驱动器的扇区级镜像操作（所有内容，无论是否已分配）)<br />
+“Image” (镜像) 选项卡专门用于执行扇区级的驱动器镜像备份。勾选相关选项并执行后，程序会对选定的驱动器进行逐扇区复制，将驱动器上的所有数据都包含在镜像文件中，无论是文件系统已使用的空间（已分配），还是被标记为空闲但可能包含旧数据的空间（未分配）。这种镜像通常用于完整备份、数据恢复或取证。</li>
+</ul>
+<p>驱动器选择区域：</p>
+<ul>
+<li>(该区域通常是一个下拉菜单或输入框，用于选择要创建镜像的驱动器，图片中显示的是已选中的驱动器名称)
+<ul>
+<li><strong>本地磁盘 (C:)</strong> -&gt; “Take a sector-level image of this drive” (创建此驱动器的扇区级镜像)<br />
+而您指示它指向 “The local drive to be imaged” (要进行镜像操作的本地驱动器)，这是指位于此复选框下方的驱动器选择控件（即显示如 “本地磁盘 (C:)” 的那个下拉菜单或输入区域）。<br />
+所以，这里的关系是：<br />
+勾选 “Take a sector-level image of this drive” 这个复选框，通常是启用扇区级镜像模式的选项。<br />
+在下方的控件中，您选择实际要进行镜像操作的具体本地驱动器。<br />
+复选框的标签描述了将要对您在下方选择的那个驱动器执行的操作类型（扇区级镜像）。</li>
+</ul>
+</li>
+</ul>
+<p>按钮：</p>
+<ul>
+<li><strong>Take the image</strong> -&gt;  “Launch the imager” (启动镜像工具 / 启动镜像功能)<br />
+当您在“Image”（镜像）选项卡中配置好镜像设置并选择了要操作的驱动器后，点击 “Take the image” 这个按钮，程序将启动并执行对所选驱动器的镜像创建过程。它是开始整个镜像操作的启动按钮。</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747141451648.jpg" alt="" /></p>
+<h3 id="settings-选项卡内的项目"><strong>Settings 选项卡内的项目：</strong></h3>
+<p>链接 (需要管理员权限)：</p>
+<ul>
+<li><strong>Associate ZPAQ to PAKKA (admin)</strong> -&gt; 关联 ZPAQ 到 PAKKA (管理员权限) (设置 PAKKA 为 ZPAQ 文件的默认打开程序，需要管理员权限)</li>
+<li><strong>Disassociate to ZPAQ ext (admin)</strong> -&gt; 取消关联 ZPAQ 扩展 (管理员权限) (移除 PAKKA 与 ZPAQ 文件类型的关联，需要管理员权限)</li>
+</ul>
+<p>复选框：</p>
+<ul>
+<li><strong>Log UTF-8 filename</strong> -&gt; 记录 UTF-8 文件名 (在日志或内部处理中，使用 UTF-8 编码处理文件名)</li>
+<li><strong>Use ADS cache (on NTFS)</strong> -&gt; 使用 ADS 缓存 (在 NTFS 文件系统上) (在 NTFS 文件系统的备用数据流 (Alternate Data Stream) 中存储缓存数据)</li>
+<li><strong>Italian interface</strong> -&gt; 意大利语界面 (将程序界面语言切换为意大利语)</li>
+<li><strong>Do NOT check free space</strong> -&gt; 不检查空闲空间 (禁用对目标磁盘空闲空间的检查) - <em>与之前在 Standard 选项卡中看到的 “Ignore free space” 功能相同，可能重复或是在此处进行全局设置</em></li>
+<li><strong>ZPAQ visible</strong> -&gt; ZPAQ 可见 (控制在执行操作时，底层 ZPAQ 命令行窗口是否可见)</li>
+<li><strong>Longpath (&gt;255 chars)</strong> -&gt; 长路径 (&gt;255 字符) (启用对超过 255 字符长路径的支持) - <em>与之前在 Standard 选项卡中看到的 “Longpath (&gt;255)” 功能相同，可能重复或是在此处进行全局设置</em></li>
+</ul>
+<p>链接：</p>
+<ul>
+<li><strong>Reset cache (mandatory after PAKKA&rsquo;s update)</strong> -&gt; 重置缓存 (PAKKA 更新后必须执行) (清空程序内部缓存，更新 PAKKA 版本后强制要求或建议执行)</li>
+<li><strong>Change font of extraction tree</strong> -&gt; 更改提取树字体 (更改在浏览压缩包内容时显示的文件列表（树状结构）的字体)</li>
+</ul>
+<p>底部链接：</p>
+<ul>
+<li><strong>Browse PAKKA builds</strong> -&gt; 浏览 PAKKA 版本 / 构建 (链接到 PAKKA 的版本下载或浏览页面)</li>
+<li><strong>Check internet for software update</strong> -&gt; 检查软件更新 (连接互联网检查是否有新的 PAKKA 版本发布)</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747141796606.jpg" alt="" /></p>
+<h3 id="backup-选项卡内的项目"><strong>Backup 选项卡内的项目：</strong></h3>
+<p>小的弹出窗口 (或主窗口的一个面板) 标题栏：</p>
+<ul>
+<li><strong>Impostazioni backup</strong> (意大利语) -&gt; 备份设置</li>
+</ul>
+<p>小的弹出窗口/面板内容：</p>
+<ul>
+<li><strong>Copia #1</strong>, <strong>Copia #2</strong>, &hellip;, <strong>Copia #10</strong> (意大利语 “Copy #N”) -&gt; 备份任务 #1, 备份任务 #2, &hellip;, 备份任务 #10 (这些是定义独立备份任务或备份项的槽位)
+<ul>
+<li><strong>&hellip;</strong> (每个 Copia #N 旁边的按钮) -&gt; &hellip; (通常点击此按钮打开文件/文件夹选择对话框，用于选择备份源或目标路径)</li>
+</ul>
+</li>
+<li><strong>cosa copiare&hellip;</strong> (意大利语 “what to copy&hellip;”) -&gt; 备份源&hellip; / 要复制的内容&hellip; (通常用于指定要备份的文件夹或文件路径)
+<ul>
+<li>(旁边是输入框，用于填写备份源路径)</li>
+</ul>
+</li>
+<li><strong>Password (optional)</strong> -&gt; 密码 (可选) (用于为当前的备份任务设置密码)
+<ul>
+<li>(旁边是输入框，用于输入密码)</li>
+</ul>
+</li>
+<li><strong>Exit</strong> (小的窗口内的按钮) -&gt; 退出 (退出当前的备份设置窗口)</li>
+</ul>
+<p>大的主界面按钮 (在小的窗口外部)：</p>
+<ul>
+<li><strong>Settings</strong> (左下角按钮) -&gt; 设置 (打开主设置窗口)</li>
+<li><strong>SOS</strong> (底部红色按钮) -&gt; SOS (通常表示求助、紧急或重要信息)</li>
+<li><strong>Restore</strong> (SOS 右边的按钮) -&gt; 恢复 (启动文件恢复功能)</li>
+<li><strong>Backup</strong> (右上角的大按钮) -&gt; 备份 (点击此按钮可能启动执行在此窗口或主界面的备份任务)</li>
+<li><strong>Exit</strong> (右下角的大按钮) -&gt; 退出 (退出 PAKKA 程序)</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747142021825.jpg" alt="" /><br />
+以下是图片中窗口标题栏的翻译（部分可见）：</p>
+<ul>
+<li><strong>Scegli</strong> (意大利语) -&gt; 选择</li>
+</ul>
+<p>主要信息行：</p>
+<ul>
+<li><strong>Copia #1 850 C:\Users\Administrator\Desktop\test\backup.zpaq</strong>  -&gt; 备份任务 #1 850 C:\Users\Administrator\Desktop\test\backup.zpaq (此行显示备份任务编号、一个数值 (850，可能是大小或其他标识) 以及相关的压缩文件路径)</li>
+</ul>
+<p>对话框按钮：</p>
+<ul>
+<li><strong>OK (tasto INVIO)</strong> (意大利语) -&gt; 确定 (按 Enter 键)</li>
+<li><strong>Esci senza far nulla (tasto ESC)</strong> (意大利语) -&gt; 退出不进行任何操作 (按 ESC 键)</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747144915472.jpg" alt="" /></p>
+<h3 id="右键压缩包里面文件-选项卡内的项目"><strong>右键压缩包里面文件 选项卡内的项目：</strong></h3>
+<h3 id="文件或文件夹">+++ 文件或文件夹 +++</h3>
+<ul>
+<li><strong>Invert selection</strong> -&gt; 反选 (反转当前选中文件的状态，选中变未选中，未选中变选中)</li>
+<li><strong>Extract filtered files to folder (GUI)&hellip; (9) file</strong> -&gt; 提取过滤后的文件到文件夹 (GUI)&hellip; (9) 个文件 (通过图形用户界面，将符合过滤条件的文件提取到指定文件夹，括号中显示当前过滤出 9 个文件)</li>
+<li><strong>Extract filtered files to folder (text)&hellip; (9) file</strong> -&gt; 提取过滤后的文件到文件夹 (文本)&hellip; (9) 个文件 (通过文本模式（命令行输出）将符合过滤条件的文件提取到指定文件夹，并显示文件数量)</li>
+</ul>
+<h3 id="版本">+++ 版本 +++</h3>
+<ul>
+<li><strong>Extract all (GUI)</strong> -&gt; 提取所有文件 (GUI) (通过图形用户界面提取压缩包中的所有文件)</li>
+<li><strong>Extract all (txt)</strong> -&gt; 提取所有文件 (文本) (通过文本模式提取压缩包中的所有文件)</li>
+<li><strong>Extract entire version (GUI) (1-3)</strong> -&gt; 提取完整版本 (GUI) (1-3) (通过图形用户界面提取指定的完整版本，可能指版本号 1 到 3)</li>
+<li><strong>Extract entire version (text) (1-3)</strong> -&gt; 提取完整版本 (文本) (1-3) (通过文本模式提取指定的完整版本)</li>
+<li><strong>Extract all versions incremental (txt)</strong> -&gt; 提取所有增量版本 (文本) (通过文本模式，提取压缩包中所有的增量版本内容)</li>
+<li><strong>Check the entire archive (test all)</strong> -&gt; 检查整个压缩包 (测试所有文件) (验证整个压缩包的数据完整性，测试所有文件是否可解压)</li>
+</ul>
+<h3 id="显示隐藏">+++ 显示/隐藏 +++</h3>
+<ul>
+<li><strong>Hide selected folder (CANC)</strong> -&gt; 隐藏选中文件夹 (按 CANC 键) (隐藏当前在文件列表中选中的文件夹，不再显示)</li>
+<li><strong>Hide selected tree (CONTROL/CANC)</strong> -&gt; 隐藏选中树 (按 CONTROL/CANC 键) (隐藏选中的文件夹及其所有子文件和子文件夹（整个树结构）)</li>
+<li><strong>Show everything</strong> -&gt; 显示所有内容 (取消所有隐藏设置，显示压缩包中的所有文件和文件夹)</li>
+</ul>
+<h3 id="选项">+++ 选项 +++</h3>
+<ul>
+<li><strong>[Verify instead of extract (test)]</strong> -&gt; [验证代替提取 (测试)] (一个开关选项，勾选后，执行“提取”操作时将转为执行“验证”（测试完整性）操作而不是实际将文件写入磁盘)</li>
+</ul>
+<h3 id="特殊">+++ 特殊 +++</h3>
+<ul>
+<li><strong>System user restore</strong> -&gt; 系统用户恢复 (一个特殊的文件恢复功能，可能与操作系统用户文件或系统特定配置文件相关)</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1747145138969.jpg" alt="" /><br />
+<img src="https://blog.ba7lcy.com/post-images/1747145145286.jpg" alt="" /></p>
+<p>以下是图片中“Master/Slave”（主/从）选项卡的中文翻译：</p>
+<p>选项卡标签：</p>
+<ul>
+<li><strong>Master/Slave</strong> -&gt; 主/从 / 主控/从属 (此选项卡用于执行主/从模式下的操作，可能涉及比较或同步)</li>
+</ul>
+<p>顶部通用控件 (与之前图片一致)：</p>
+<ul>
+<li><strong>To&hellip;</strong> -&gt; 到&hellip; / 目标&hellip; (点击打开选择目标路径的对话框)</li>
+<li><strong>Find</strong> -&gt; 查找 (用于在输入框中进行查找操作)</li>
+<li><strong>Replace</strong> -&gt; 替换 (用于在输入框中进行替换操作)</li>
+</ul>
+<p>左侧通用复选框 (与之前图片一致)：</p>
+<ul>
+<li><strong>Force</strong> -&gt; 强制</li>
+<li><strong>Verbose</strong> -&gt; 详细输出</li>
+<li><strong>Longpath (&gt;255)</strong> -&gt; 长路径 (&gt;255)</li>
+<li><strong>Ignore free space</strong> -&gt; 忽略空闲空间</li>
+<li><strong>Multithread read</strong> -&gt; 多线程读取</li>
+<li><strong>All</strong> -&gt; 全部 (按钮，可能用于选择所有文件)</li>
+<li><strong>Until</strong> -&gt; 直到 (按钮，可能用于选择文件直到某个条件)</li>
+<li><strong>Log&hellip;</strong> -&gt; 日志&hellip; (点击打开日志文件)</li>
+<li><strong>Debug</strong> -&gt; 调试 (启用调试模式)</li>
+</ul>
+<p>底部通用按钮 (与之前图片一致)：</p>
+<ul>
+<li><strong>OK</strong> -&gt; 确定 (确认设置或开始操作)</li>
+<li><strong>Exit</strong> -&gt; 退出 (退出程序)</li>
+</ul>
+<p>“Master/Slave”选项卡内容：</p>
+<p>模式/区域标签：</p>
+<ul>
+<li><strong>Master/Slave</strong> -&gt; 主/从 模式 / 主控/从属模式</li>
+</ul>
+<p>源选择按钮和输入框：</p>
+<ul>
+<li><strong>Master&hellip;</strong> -&gt; 主控源&hellip; (点击选择作为“主”方的文件、文件夹或归档的路径)
+<ul>
+<li>(旁边是显示主控源路径的输入框)</li>
+</ul>
+</li>
+<li><strong>Slave 1&hellip;</strong> -&gt; 从属源 1&hellip; (点击选择作为第一个“从”方的文件、文件夹或归档的路径)
+<ul>
+<li>(旁边是显示从属源 1 路径的输入框)</li>
+</ul>
+</li>
+<li><strong>Slave 2&hellip;</strong> -&gt; 从属源 2&hellip; (点击选择作为第二个“从”方的文件、文件夹或归档的路径)
+<ul>
+<li>(旁边是显示从属源 2 路径的输入框)</li>
+</ul>
+</li>
+</ul>
+<p>右侧操作复选框和输入框：</p>
+<ul>
+<li><strong>Ignore free space</strong> -&gt; 忽略空闲空间 (在此模式下忽略空间检查) - <em>与左侧同名选项功能类似</em></li>
+<li><strong>Append</strong> -&gt; “Only append data (<em>risky, use with zpaq archive)” (仅追加数据（</em>有风险，与 zpaq 压缩包配合使用）)<br />
+当您勾选了 “Append” 选项后，程序将仅把新的数据简单地添加到现有文件或压缩包的末尾。这是一个非常底层的操作，并且明确标记为<strong>“有风险”。它可能不会像正常的 ZPAQ 更新那样维护索引或数据结构，因此仅应谨慎地与 ZPAQ 压缩包配合使用</strong>，不当使用可能导致数据丢失或压缩包不可用</li>
+<li><strong>Multithread</strong> -&gt; 多线程 (启用多线程执行当前的操作，如比较或同步)</li>
+<li><strong>Verify (fast)</strong> -&gt; 快速验证 (执行快速验证)</li>
+<li><strong>Big file</strong> -&gt; 大文件 (对大文件采用特殊处理选项)</li>
+<li><strong>Maxsize</strong> -&gt; 最大大小 (设置处理的最大文件大小)</li>
+<li><strong>Verify (full)</strong> -&gt; 完全验证 / 完整验证 (执行完整、彻底的验证)</li>
+<li><strong>Over LAN</strong> -&gt; “Special optimization for LAN usage” (针对局域网使用的特殊优化)。<br />
+当您勾选了 “Over LAN” 选项后，程序在执行操作（如在“Master/Slave”模式下进行比较、验证或传输数据）时，会启用一些专门为局域网环境设计的优化措施。这些优化可以帮助提高在局域网上传输或访问数据时的速度和稳定性。</li>
+<li><strong>Minsize</strong> -&gt; 最小大小 (设置处理的最小文件大小)</li>
+</ul>
+<p>底部操作按钮：</p>
+<ul>
+<li><strong>Compare files</strong> -&gt; 比较文件 (通常指按文件内容进行比较)</li>
+<li><strong>Compare sizes</strong> -&gt; 比较大小 (仅比较文件的大小属性)</li>
+<li><strong>Test (dry run)</strong> -&gt; 测试 (空运行) / 试运行 (模拟执行操作，但不实际修改任何数据，用于查看结果预测)</li>
+</ul>
+<p>图像中的非标准文本：</p>
+<ul>
+<li><strong>ENGAGE!</strong> -&gt; 执行！ / 启动！ (可能是一个图片或主题的一部分，来自《星际迷航》，用于强调开始操作)</li>
+</ul>
+<p><img src="https://blog.ba7lcy.com/post-images/1748138073950.jpg" alt="" /><br />
+<img src="https://blog.ba7lcy.com/post-images/1748138079130.jpg" alt="" /><br />
+Test (标签/标题)<br />
+测试</p>
+<p>Archive test (段落标题)<br />
+归档测试</p>
+<p>Last version (按钮)<br />
+最新版本</p>
+<p>All version(s) (按钮)<br />
+所有版本</p>
+<p>Test+verify (按钮)<br />
+测试+验证</p>
+<p>Verify (按钮)<br />
+验证</p>
+<p>+Collisions (all) (按钮)<br />
++冲突（所有）</p>
+<p>Compare archive content to source folder (文本描述)<br />
+比较归档内容与源文件夹</p>
+<p>Source dir&hellip; (文本框标签/按钮)<br />
+源目录&hellip;</p>
+<p>Compare archive to folder (按钮)<br />
+比较归档与文件夹</p>
+<p>Compare to folder+hash (按钮)<br />
+比较文件夹+哈希值</p>
+<p>“Paranoid extract on temp folder (-to) &hellip;” (按钮)<br />
+“偏执解压到临时文件夹 (-to) &hellip;”</p>
+<p>“RAMDISK”: do not write to disk (文本描述)<br />
+“RAMDISK”：不写入磁盘</p>
+<p>Use all available RAM (按钮)<br />
+使用所有可用内存</p>
+<p>Use less possible RAM (按钮)<br />
+尽量少用内存</p>
+
+            </div>
+            
+            
+              <div class="post-footer">
+  <ul class="post-copyright">
+    <li class="post-copyright-author">
+      <strong class="language" data-lan="author">本文作者：</strong>
+      BA7LCY
+    </li>
+    <li class="post-copyright-link">
+      <strong class="language" data-lan="link">本文链接：</strong>
+      <a href="/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/" title="使用 PAKKA (Windows zpaqfranz GUI) 备份">/shi-yong-pakka-windows-zpaqfranz-gui-bei-fen/</a>
+    </li>
+    <li class="post-copyright-license">
+      <strong class="language" data-lan="copyright">版权声明： </strong>
+      本博客所有文章除特别声明外，均采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i> BY-NC-SA</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+  <div class="tags">
+    
+      <a href="/tag/windows/"># Windows</a>
+    
+      <a href="/tag/zpaq/"># ZPAQ</a>
+    
+      <a href="/tag/Yc0GEjDZD/"># 备份工具</a>
+    
+      <a href="/tag/zpaqfranz/"># zpaqfranz</a>
+    
+      <a href="/tag/tag-YM7FFt/"># 备份</a>
+    
+  </div>
+  <div class="nav">
+    <div class="nav-prev">
+      
+        <i class="fa fa-chevron-left"></i>
+        <a class="nav-pc-next" title="zpaqfranz Wiki 部分中文机翻" href="/zpaqfranz-wiki-bu-fen-zhong-wen-ji-fan/">zpaqfranz Wiki 部分中文机翻</a class="nav-pc-next">
+        <a class="nav-mobile-prev" title="zpaqfranz Wiki 部分中文机翻" href="/zpaqfranz-wiki-bu-fen-zhong-wen-ji-fan/">上一篇</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a class="nav-pc-next" title="小米 MIX2S 安装 Android 和 Windows 双系统" href="/xiao-mi-mix2s-an-zhuang-android-he-windows-shuang-xi-tong/">小米 MIX2S 安装 Android 和 Windows 双系统</a>
+        <a class="nav-mobile-next" title="小米 MIX2S 安装 Android 和 Windows 双系统" href="/xiao-mi-mix2s-an-zhuang-android-he-windows-shuang-xi-tong/">下一篇</a>
+        <i class="fa fa-chevron-right"></i>
+      
+    </div>
+  </div>
+</div>
+            
+            
+  
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-box">
+  <footer class="footer">
+    <center id="runTimeBox">
+      已运行:<span id="run_time"></span>
+    </center>
+    <span id="busuanzi_container_site_pv">浏览数:<span id="busuanzi_value_site_pv"></span> 次</span>
+    <span class="post-meta-divider">|</span>
+    <span id="busuanzi_container_site_uv">访客数:<span id="busuanzi_value_site_uv"></span> 人</span>
+
+    <script>
+      BirthDay = new Date('2018-08-08');
+      if (BirthDay.getTime()) {
+        function runTime() {
+          str = "";
+          today = new Date();
+          timeold = today.getTime() - BirthDay.getTime();
+          msPerDay = 24 * 60 * 60 * 1000;
+          e_daysold = timeold / msPerDay;
+          daysold = Math.floor(e_daysold);
+          str += daysold + "天";
+          return str;
+        }
+        setInterval(function () {
+          $("#run_time").html(runTime());
+        }, 1000);
+      } else {
+        document.querySelector('.footer').removeChild(document.querySelector('#runTimeBox'));
+      }
+    </script>
+    <div class="poweredby">
+      Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a>
+    </div>
+  </footer>
+  
+    
+        <div class="pisces back-to-top" id="back_to_top">
+          <i class="fa fa-arrow-up"></i>
+          
+            <span class="scrollpercent"> <span id="back_to_top_text">0</span>% </span>
+            
+        </div>
+        
+          
+            
+              <div class="bg-img">
+                <img src="https://dailybing.com/api/v1" alt="" onerror="this.style.display='none'" />
+              </div>
+              
+                
+                  
+                        
+</div>
+<script>
+  let sideBarOpen = "sidebar-open";
+  let body = document.body;
+  let back2Top = document.querySelector("#back_to_top"),
+    back2TopText = document.querySelector("#back_to_top_text"),
+    drawerBox = document.querySelector("#drawer_box"),
+    rightSideBar = document.querySelector(".sidebar"),
+    viewport = document.querySelector("body");
+
+  function scrollAnimation(currentY, targetY) {
+    let needScrollTop = targetY - currentY;
+    let _currentY = currentY;
+    setTimeout(() => {
+      const dist = Math.ceil(needScrollTop / 10);
+      _currentY += dist;
+      window.scrollTo(_currentY, currentY);
+      if (needScrollTop > 10 || needScrollTop < -10) {
+        scrollAnimation(_currentY, targetY);
+      } else {
+        window.scrollTo(_currentY, targetY);
+      }
+    }, 1);
+  }
+
+  back2Top.addEventListener("click", function (e) {
+    scrollAnimation(document.scrollingElement.scrollTop, 0);
+    e.stopPropagation();
+    return false;
+  });
+
+  window.addEventListener("scroll", function (e) {
+    let percent =
+      (document.scrollingElement.scrollTop /
+        (document.scrollingElement.scrollHeight -
+          document.scrollingElement.clientHeight)) *
+      100;
+    if (percent > 1 && !back2Top.classList.contains("back-top-active")) {
+      back2Top.classList.add("back-top-active");
+    }
+    if (percent == 0) {
+      back2Top.classList.remove("back-top-active");
+    }
+    if (back2TopText) {
+      back2TopText.textContent = Math.floor(percent);
+    }
+  });
+
+  let hasCacu = false;
+  window.addEventListener("resize", function (e) {
+    calcuHeight();
+  });
+
+  function calcuHeight() {
+    // 动态调整站点概览高度
+    if (
+      (!hasCacu && back2Top.classList.contains("pisces")) ||
+      back2Top.classList.contains("gemini")
+    ) {
+      let sideBar = document.querySelector(".sidebar");
+      let navUl = document.querySelector("#site_nav");
+      sideBar.style =
+        "margin-top:" + (navUl.offsetHeight + navUl.offsetTop + 15) + "px;";
+      hasCacu = true;
+    }
+  }
+  calcuHeight();
+
+  let open = false,
+    MOTION_TIME = 300,
+    RIGHT_MOVE_DIS = "320px";
+
+  if (drawerBox) {
+    let rightMotions = document.querySelectorAll(".right-motion");
+    let right = drawerBox.classList.contains("right");
+
+    let transitionDir = right
+      ? "transition.slideRightIn"
+      : "transition.slideLeftIn";
+
+    let openProp, closeProp;
+    if (right) {
+      openProp = {
+        paddingRight: RIGHT_MOVE_DIS,
+      };
+      closeProp = {
+        paddingRight: "0px",
+      };
+    } else {
+      openProp = {
+        paddingLeft: RIGHT_MOVE_DIS,
+      };
+      closeProp = {
+        paddingLeft: "0px",
+      };
+    }
+
+    drawerBox.onclick = function () {
+      open = !open;
+      jQuery.Velocity(rightSideBar, "stop");
+      jQuery.Velocity(viewport, "stop");
+      jQuery.Velocity(rightMotions, "stop");
+      if (open) {
+        jQuery.Velocity(
+          rightSideBar,
+          {
+            width: RIGHT_MOVE_DIS,
+          },
+          {
+            duration: MOTION_TIME,
+            begin: function () {
+              jQuery.Velocity(rightMotions, transitionDir, {});
+            },
+          }
+        );
+        jQuery.Velocity(viewport, openProp, {
+          duration: MOTION_TIME,
+        });
+      } else {
+        jQuery.Velocity(
+          rightSideBar,
+          {
+            width: "0px",
+          },
+          {
+            duration: MOTION_TIME,
+            begin: function () {
+              jQuery.Velocity(rightMotions, {
+                opacity: 0,
+              });
+            },
+          }
+        );
+        jQuery.Velocity(viewport, closeProp, {
+          duration: MOTION_TIME,
+        });
+      }
+      for (let i = 0; i < drawerBox.children.length; i++) {
+        drawerBox.children[i].classList.toggle("muse-line");
+      }
+      drawerBox.classList.toggle(sideBarOpen);
+    };
+  }
+
+  // 链接跳转
+  let newWindow = "true";
+  if (newWindow === "true") {
+    let links = document.querySelectorAll(".post-body a");
+    links.forEach((item) => {
+      if (!item.classList.contains("btn")) {
+        item.setAttribute("target", "_blank");
+      }
+    });
+  }
+
+  let faSearch = document.querySelector("#fa_search");
+  faSearch &&
+    faSearch.addEventListener("click", function () {
+      document.querySelector("#search_mask").style = "";
+    });
+
+  // 代码高亮
+  hljs.initHighlightingOnLoad();
+
+  // 离开当前页title变化
+  var leaveTitle = "";
+  var normal_title = document.title;
+  if (leaveTitle) {
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState == "hidden") {
+        normal_title = document.title;
+        document.title = leaveTitle;
+      } else {
+        document.title = normal_title;
+      }
+    });
+  }
+</script>
+
+<link rel="stylesheet" href="/media/css/jquery.fancybox.css" />
+<script src="/media/js/jquery.fancybox.js"></script>
+
+<script>
+  let images = document.querySelectorAll(".section img");
+  images.forEach((image) => {
+    var parent = image.parentElement;
+    var next = image.nextElementSibling;
+    parent.removeChild(image);
+    var aelem = document.createElement("a");
+    aelem.href = image.src;
+    aelem.dataset["fancybox"] = "images";
+    aelem.dataset["rel"] = "fancybox-button";
+    aelem.classList.add("fancybox");
+    aelem.appendChild(image);
+    parent.insertBefore(aelem, next);
+  });
+</script>
+    
+  </div>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: next-pro v0.4.1 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+
+  <div class="search-mask" id="search_mask" style="display: none;">
+  <div class="search-box">
+    <div class="search-title">
+      <i class="fa fa-search"></i>
+      <div class="input-box">
+        <input id="search" type="text" class="language" data-lan="search" placeholder="搜索">
+      </div>
+      <i id="close" class="fa fa-times-circle"></i>
+    </div>
+    <div class="stat-box">
+      <span id="stat_count">0</span><span class="language" data-lan="stat">条相关条目，使用了</span><span id="stat_times">0</span><span class="language" data-lan="stat-time">毫秒</span>
+      <hr>
+    </div>
+    <div class="result" id="result">
+    </div>
+    <div class="page">
+      <div id="page_ul"></div>
+    </div>
+  </div>
+</div>
+<script>
+  !function () {
+    let searchMask = document.querySelector('#search_mask');
+    let result = document.querySelector('#result');
+    let searchBox = document.querySelector('#search');
+    let statCount = document.querySelector('#stat_count');
+    let statTimes = document.querySelector('#stat_times');
+    let pageUl = document.querySelector('#page_ul');
+    let close = document.querySelector('#close');
+    
+    close.addEventListener('click', function() {
+      searchMask.style = 'display: none;'
+    })
+
+    let finds = [];
+    let contents = [];
+    let pageSize = 10;
+  fetch('/api/search.json').then(function (r) { return r.json() }).then(function (rows) {
+    contents = rows.map(function (row) { return { title: row.title, details: row.content || '', link: row.link } });
+    if (searchBox.value) searchBox.dispatchEvent(new Event('input'));
+  }).catch(function () { searchBox.placeholder = '搜索索引不可用'; });
+
+    function appendResults(page) {
+    result.textContent = ''; pageUl.textContent = '';
+    finds.slice(page*pageSize,(page+1)*pageSize).forEach(function (entry) {
+      if (!/^(https?:\/\/|\/)/.test(entry.link)) return;
+      const item=document.createElement('div'), a=document.createElement('a');
+      item.className='item'; a.className='result-title'; a.href=entry.link; a.textContent=entry.title;
+      item.appendChild(a); result.appendChild(item);
+    });
+    for (let i=0; i<Math.ceil(finds.length/pageSize); i++) {
+      const button=document.createElement('span'); button.textContent=i+1; button.className=i===page?'current':'';
+      button.onclick=function(){appendResults(i)};pageUl.appendChild(button);
+    }
+  }
+  function search(delay) {
+      let timer = null
+      return function () {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          let start = Date.now();
+          let segments = searchBox.value.split(' ').filter(c => c != '');
+          if (segments.length <= 0) {
+            return;
+          }
+          finds = [];
+          let htmlResult = '';
+          contents.forEach(content => {
+            let title = content.title;
+            let positions = [];
+            let find = false;
+            segments.forEach((segment) => {
+              if (content.title.includes(segment)) {
+                find = true;
+                positions.push({
+                  start: content.title.indexOf(segment),
+                  count: segment.length
+                })
+              } else if (content.details.includes(segment)) {
+                find = true;
+              }
+            });
+            if (find) {
+              finds.push({
+                title: content.title,
+                link: content.link,
+                positions
+              });
+            }
+          })
+          appendResults(0);
+          statCount.textContent = finds.length;
+          statTimes.textContent = Date.now() - start;
+        }, delay)
+      }
+    }
+    searchBox.addEventListener('input', search(200));
+  }()
+</script>
+
+<input hidden id="copy" />
+<script>
+  !function () {
+    let times = document.querySelectorAll('.publish-time');
+    for (let i = 0; i < times.length; i++) {
+      let date = times[i].dataset.t;
+      let time = Math.floor((new Date().getTime() - new Date(date).getTime()) / 1000);
+      if (time < 60) {
+        str = time + '秒之前';
+      } else if (time < 3600) {
+        str = Math.floor(time / 60) + '分钟之前';
+      } else if (time >= 3600 && time < 86400) {
+        str = Math.floor(time / 3600) + '小时之前';
+      } else if (time >= 86400 && time < 259200) {
+        str = Math.floor(time / 86400) + '天之前';
+      } else {
+        str = times[i].textContent;
+      }
+      times[i].textContent = str;
+    }
+  }();
+</script>
+
+<script>
+  let language = 'zh-cn';
+  if (language !== '') {
+    let map = new Map();
+    if (language === 'en') {
+      map.set('search', 'Search');
+      map.set('category', 'Categories');
+      map.set('article', 'Articles');
+      map.set('tag', 'Tags');
+      map.set('top', 'Top');
+      map.set('publish', 'published');
+      map.set('minute', ' minutes');
+      map.set('read-more', 'Read More');
+      map.set('view', 'View');
+      map.set('words', ' words');
+      map.set('category-in', 'category in');
+      map.set('preview', 'Meta');
+      map.set('index', 'Toc');
+      map.set('no-archives', "You haven't created yet");
+      map.set('archives', " articles in total");
+      map.set('cloud-tags', " tags in total");
+      map.set('copyright', "Copyright: ");
+      map.set('author', "Author: ");
+      map.set('link', "Link: ");
+      map.set('leave-message', "Leave a message");
+      map.set('format', "Links Format");
+      map.set('site-name', "Name: ");
+      map.set('site-link', "Link: ");
+      map.set('site-desc', "Desc: ");
+      map.set('stat', " related results, taking ");
+      map.set('stat-time', " ms");
+      map.set('site-img', "Image: ");
+    }
+
+    if (map.size > 0) {
+      let lanElems = document.querySelectorAll('.language');
+      lanElems.forEach(elem => {
+        let lan = elem.dataset.lan, text = map.get(lan);
+        if (elem.__proto__ === HTMLInputElement.prototype) {
+          elem.placeholder = text
+        } else {
+          if (elem.dataset.count) {
+            text = elem.dataset.count + text;
+          }
+          elem.textContent = text;
+        }
+      })
+    }
+  }
+
+  window.Clipboard = (function (window, document, navigator) {
+    var textArea,
+      copy;
+
+    // 判断是不是ios端
+    function isOS() {
+      return navigator.userAgent.match(/ipad|iphone/i);
+    }
+    //创建文本元素
+    function createTextArea(text) {
+      textArea = document.createElement('textArea');
+      textArea.value = text;
+      textArea.style.width = 0;
+      textArea.style.height = 0;
+      textArea.clientHeight = 0;
+      textArea.clientWidth = 0;
+      document.body.appendChild(textArea);
+    }
+    //选择内容
+    function selectText() {
+      var range,
+        selection;
+
+      if (isOS()) {
+        range = document.createRange();
+        range.selectNodeContents(textArea);
+        selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        textArea.setSelectionRange(0, 999999);
+      } else {
+        textArea.select();
+      }
+    }
+
+    //复制到剪贴板
+    function copyToClipboard() {
+      try {
+        document.execCommand("Copy")
+      } catch (err) {
+        alert("复制错误！请手动复制！")
+      }
+      document.body.removeChild(textArea);
+    }
+
+    copy = function (text) {
+      createTextArea(text);
+      selectText();
+      copyToClipboard();
+    };
+
+    return {
+      copy: copy
+    };
+  })(window, document, navigator);
+
+  function copyCode(e) {
+    if (e.srcElement.tagName === 'SPAN' && e.srcElement.classList.contains('copy-code')) {
+      let code = e.currentTarget.querySelector('code');
+      var text = code.innerText;
+      if (e.srcElement.textContent === '复制成功') {
+        return;
+      }
+      e.srcElement.textContent = '复制成功';
+      (function (elem) {
+        setTimeout(() => {
+          if (elem.textContent === '复制成功') {
+            elem.textContent = '复制代码'
+          }
+        }, 1000);
+      })(e.srcElement)
+      Clipboard.copy(text);
+    }
+  }
+
+  let pres = document.querySelectorAll('pre');
+  pres.forEach(pre => {
+    let code = pre.querySelector('code');
+    let copyElem = document.createElement('span');
+    copyElem.classList.add('copy-code');
+    copyElem.textContent = '复制代码';
+    pre.appendChild(copyElem);
+    pre.onclick = copyCode
+  })
+
+</script>
+<style>@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style>
+
+
+
+
+
+</html>

@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="keywords" content="一个记录折腾过程的博客">
+<meta name="description" content="纸上得来终觉浅，绝知此事要躬行">
+<meta name="theme-color" content="#212529">
+<meta name="generator" content="Gridea Pro 1.4.0">
+<title>我的全家数据备份方案 | BA7LCY的记事本</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1798732048">
+<link rel="stylesheet" href="/media/css/pisces.css">
+<link rel="stylesheet" href="/media/fonts/font-awesome.css">
+<link
+  href="//fonts.loli.net/css?family=Monda:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|Rosario:300,300italic,400,400italic,700,700italic|PT Mono:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext"
+  rel="stylesheet" type="text/css">
+
+<link href="/media/hljs/styles/default.css"
+  rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/main.css">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<script src="/media/js/jquery.js"></script>
+<script src="/media/hljs/highlight.js"></script>
+<script src="/media/js/velocity.min.js"></script>
+<style>
+.main-title,.subtitle,.nav-item,.pisces .sidebar,.gemini .sidebar,.post,.page,.tag-year,.tag-archive-node,.tag-post-node,.cloud-tag{opacity:1!important}
+.brand,.pisces .main-title,.pisces .subtitle{top:0!important;opacity:1!important}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes next-enter{from{transform:translateY(-6px)}to{transform:translateY(0)}}
+ .post,.nav-item,.tag-archive-node{animation:next-enter .28s ease-out}
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css"
+  integrity="sha384-zB1R0rpPzHqg7Kpt0Aljp8JPLqbXI3bhnPWROx27a9N0Ll6ZP/+DiW/UqRcLbRjq" crossorigin="anonymous">
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"
+  integrity="sha384-y23I5Q6l+B6vatafAwxRu/0oK/79VlbSz7Q9aiSZUvyWYIYsd+qj+o24G5ZU2zJz" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-kWPLUVMOks5AQFrykwIup5lo0m3iMkkHrD0uJ4H5cjeGihAutqP0yW0J6dpFiVkI" crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"></script>
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123786485-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'UA-123786485-1');
+</script>
+
+
+
+
+  <meta name="description" content="我的全家数据备份方案" />
+  <meta name="keywords" content="zpaqfranz,ZPAQ,Windows,备份工具,备份" />
+<meta name="description" content="我曾经在 2020 年硬盘损坏过一次，因为一些原因，备份也有很久没更新，导致一些文件丢失。现在我可能对备份这种事情有一点神经质，但是我就是犯过错才会想着不要再犯错。本文将介绍我的 321 备份方案，321备份 即：存储最少 3 份完整文件，一份原件加上两份拷贝；将文件起码保持在 2 种不同的介质上；将 1 份拷贝保存在异地。本文将记录我神经质的花费大量时间弄的备份方案。从个人数据备份，辐射到全&amp;hellip;">
+<link rel="canonical" href="https://blog.ba7lcy.com/wo-de-quan-jia-shu-ju-bei-fen-fang-an/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我的全家数据备份方案","url":"https://blog.ba7lcy.com/wo-de-quan-jia-shu-ju-bei-fen-fang-an/","description":"我曾经在 2020 年硬盘损坏过一次，因为一些原因，备份也有很久没更新，导致一些文件丢失。现在我可能对备份这种事情有一点神经质，但是我就是犯过错才会想着不要再犯错。本文将介绍我的 321 备份方案，321备份 即：存储最少 3 份完整文件，一份原件加上两份拷贝；将文件起码保持在 2 种不同的介质上；将 1 份拷贝保存在异地。本文将记录我神经质的花费大量时间弄的备份方案。从个人数据备份，辐射到全\u0026hellip;","datePublished":"2025-05-15T22:53:16+08:00","dateModified":"2026-12-31T22:49:49+08:00","author":{"@type":"Person","name":"BA7LCY的记事本","url":"https://blog.ba7lcy.com/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://blog.ba7lcy.com/gravatar-default"},"name":"BA7LCY的记事本"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://blog.ba7lcy.com","name":"BA7LCY的记事本","position":1},{"@type":"ListItem","item":"https://blog.ba7lcy.com/wo-de-quan-jia-shu-ju-bei-fen-fang-an/","name":"我的全家数据备份方案","position":2}]}</script>
+<meta property="og:title" content="我的全家数据备份方案">
+<meta property="og:description" content="我曾经在 2020 年硬盘损坏过一次，因为一些原因，备份也有很久没更新，导致一些文件丢失。现在我可能对备份这种事情有一点神经质，但是我就是犯过错才会想着不要再犯错。本文将介绍我的 321 备份方案，321备份 即：存储最少 3 份完整文件，一份原件加上两份拷贝；将文件起码保持在 2 种不同的介质上；将 1 份拷贝保存在异地。本文将记录我神经质的花费大量时间弄的备份方案。从个人数据备份，辐射到全&amp;hellip;">
+<meta property="og:url" content="https://blog.ba7lcy.com/wo-de-quan-jia-shu-ju-bei-fen-fang-an/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BA7LCY的记事本">
+<meta property="og:image" content="https://blog.ba7lcy.com/gravatar-default">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://blog.ba7lcy.com/wo-de-quan-jia-shu-ju-bei-fen-fang-an/">
+<meta name="twitter:title" content="我的全家数据备份方案">
+<meta name="twitter:description" content="我曾经在 2020 年硬盘损坏过一次，因为一些原因，备份也有很久没更新，导致一些文件丢失。现在我可能对备份这种事情有一点神经质，但是我就是犯过错才会想着不要再犯错。本文将介绍我的 321 备份方案，321备份 即：存储最少 3 份完整文件，一份原件加上两份拷贝；将文件起码保持在 2 种不同的介质上；将 1 份拷贝保存在异地。本文将记录我神经质的花费大量时间弄的备份方案。从个人数据备份，辐射到全&amp;hellip;">
+<meta name="twitter:image" content="https://blog.ba7lcy.com/gravatar-default">
+</head>
+
+<body>
+  <div class="head-top-line"></div>
+  <div class="header-box">
+    
+<div class="pisces">
+  <header class="header  ">
+    <div class="blog-header box-shadow-wrapper bg-color " id="header">
+      <div class="nav-toggle" id="nav_toggle">
+        <div class="toggle-box">
+          <div class="line line-top"></div>
+          <div class="line line-center"></div>
+          <div class="line line-bottom"></div>
+        </div>
+      </div>
+      <div class="site-meta">       
+        <div class="site-title">
+          
+            <a href="/" class="brand">
+              <span>BA7LCY的记事本</span>
+            </a>  
+          
+        </div>
+        
+          <p class="subtitle">大部分人不想长大，只是没法继续当一个小孩子罢了。</p>
+        
+      </div>
+      <nav class="site-nav" id="site_nav">
+        <ul id="nav_ul">
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/" target="_self">
+                  <i class="fa fa-home"></i> 首页
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/post" target="_self">
+                  <i class="fa fa-book"></i> 博客
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/archives" target="_self">
+                  <i class="fa fa-archive"></i> 归档
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/tags" target="_self">
+                  <i class="fa fa-tags"></i> 标签
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/links" target="_self">
+                  <i class="fa fa-address-book"></i> 友链
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/about" target="_self">
+                  <i class="fa fa-user"></i> 关于
+                </a>
+              
+            </li>
+          
+          
+            <li id="fa_search" class="nav-item">
+              <a href="javascript:void(0);">
+                <i class="fa fa-search"></i> <span class="language" data-lan="search">搜索</span>
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<script type="text/javascript"> 
+ 
+  let showNav = true;
+
+  let navToggle = document.querySelector('#nav_toggle'),
+  siteNav = document.querySelector('#site_nav');
+  
+  function navClick() {
+    let sideBar = document.querySelector('.sidebar');
+    let navUl = document.querySelector('#nav_ul');
+    navToggle.classList.toggle('nav-toggle-active');
+    siteNav.classList.toggle('nav-menu-active');
+    if (siteNav.classList.contains('nav-menu-active')) {
+      siteNav.style = "height: " + (navUl.children.length * 42) +"px !important";
+    } else {
+      siteNav.style = "";
+    }
+  }
+
+  navToggle.addEventListener('click',navClick);  
+</script>
+  </div>
+  <div class="main-continer">
+    
+    <div
+      class="section-layout pisces ">
+      <div class="section-layout-wrapper">
+        
+
+<div class="sidebar">
+  
+    <div class="sidebar-box box-shadow-wrapper bg-color right-motion" id="sidebar">
+      
+        <div class="post-list-sidebar">
+          <div class="sidebar-title">
+            <span id="tocSideBar" class="sidebar-title-item sidebar-title-active language" data-lan="index">文章目录</span>
+            <span id="metaSideBar" class="sidebar-title-item language" data-lan="preview">站点概览</span>
+          </div>
+        </div>
+      
+      <div class="sidebar-body pisces" id="sidebar_body">
+        
+          
+            <div class="post-side-meta" id="post_side_meta">
+              
+<div class="sidebar-wrapper box-shadow-wrapper bg-color">
+  <div class="sidebar-item">
+    <img class="site-author-image right-motion" src="/images/avatar.png"/>
+    <p class="site-author-name">BA7LCY</p>
+    
+  </div>
+  <div class="sidebar-item side-item-stat right-motion">
+    <div class="sidebar-item-box">
+      <a href="/archives/">
+        
+        <span class="site-item-stat-count">81</span>
+        <span class="site-item-stat-name language" data-lan="article">文章</span>
+      </a>
+    </div>
+    <div class="sidebar-item-box">
+      <a href="/tags/">
+        <span class="site-item-stat-count">72</span>
+        <span class="site-item-stat-name language" data-lan="tag">标签</span>
+      </a>
+    </div>
+  </div>
+  
+    
+      <div class="sidebar-item">
+        <span class="site-item-rss">
+            <i class="fa fa-rss"></i>
+            <a href="https://blog.ba7lcy.com/atom.xml" target="_blank">RSS</a>
+        </span>
+      </div>
+    
+  
+  
+
+
+
+</div>
+            </div>
+            <div class="post-toc sidebar-body-active" id="post_toc" style="opacity: 1;">
+              <div class="toc-box right-motion">
+  <div class="toc-wrapper auto-number auto"
+    id="toc_wrapper">
+    <ul class="markdownIt-TOC"><li><a href="#数据的整合">数据的整合</a></li><li><a href="#一个最重要原则">一个最重要原则</a></li><li><a href="#3存储最少-3-份完整文件一份原件加上两份拷贝">3：存储最少 3 份完整文件，一份原件加上两份拷贝</a></li><li><a href="#2-两种不同存储介质">2： 两种不同存储介质</a></li><li><a href="#1一份异地备份">1：一份异地备份</a></li><li><a href="#补充">补充</a></li></ul>
+  </div>
+</div>
+
+<script>
+
+  let lastTop = 0, lList = [], hList = [], postBody, lastIndex = -1;
+  let active = 'active-show', activeClass = 'active-current';
+  let tocWrapper = document.querySelector('#toc_wrapper');
+  let tocContent = tocWrapper.children[0];
+  let autoNumber = tocWrapper && tocWrapper.classList.contains('auto-number');
+
+  function addTocNumber(elem, deep) {
+    if (!elem) {
+      return;
+    }
+    let prop = elem.__proto__;
+
+    if (prop === HTMLUListElement.prototype) {
+      for (let i = 0; i < elem.children.length; i++) {
+        addTocNumber(elem.children[i], deep + (i + 1) + '.');
+      }
+    } else if (prop === HTMLLIElement.prototype) {
+      // 保存li元素
+      if (elem.children[0] && elem.children[0].__proto__ === HTMLAnchorElement.prototype) {
+        lList.push(elem);
+      }
+      for (let i = 0; i < elem.children.length; i++) {
+        let cur = elem.children[i];
+        if (cur.__proto__ === HTMLAnchorElement.prototype) {
+          if (autoNumber) {
+            cur.text = deep + ' ' + cur.text;
+          }
+        } else if (cur.__proto__ === HTMLUListElement.prototype) {
+          addTocNumber(cur, deep);
+        }
+      }
+    }
+  }
+
+  function removeParentActiveClass() {
+    let parents = tocContent.querySelectorAll('.' + active)
+    parents.forEach(function (elem) {
+      elem.classList.remove(active);
+    });
+  }
+
+  function addActiveClass(index) {
+    if (index >= 0 && index < hList.length) {
+      lList[index].classList.add(activeClass);
+    }
+  }
+
+  function removeActiveClass(index) {
+    if (index >= 0 && index < hList.length) {
+      lList[index].classList.remove(activeClass);
+    }
+  }
+
+  function addActiveLiElemment(elem, parent) {
+    if (!elem || elem === parent) {
+      return;
+    } else {
+      if (elem.__proto__ === HTMLLIElement.prototype) {
+        elem.classList.add(active);
+      }
+      addActiveLiElemment(elem.parentElement, parent);
+    }
+  }
+
+  function showToc() {
+    if (tocWrapper) {
+      postBody = document.querySelector('#post_body');
+      for (let i = 0; i < postBody.children.length; i++) {
+        if (postBody.children[i].__proto__ === HTMLHeadingElement.prototype) {
+          hList.push(postBody.children[i]);
+        }
+      }
+      if (tocWrapper.classList.contains('compress')) {
+        tocContent.classList.add('closed');
+      } else if (tocWrapper.classList.contains('no_compress')) {
+        tocContent.classList.add('expanded');
+      } else {
+        if (hList.length > 10) {
+          active = 'active-hidden'
+          tocContent.classList.add('closed');
+        } else {
+          tocContent.classList.add('expanded');
+        }
+      }
+    }
+  }
+
+  (function () {
+    // 处理不是从#一级标题开始目录
+    if (tocContent.children.length === 1 && tocContent.children[0].__proto__ === HTMLLIElement.prototype) {
+      let con = tocContent.children[0].children[0];
+      tocContent.innerHTML = con.innerHTML;
+    }
+    let markdownItTOC = document.querySelector('.markdownIt-TOC');
+    let innerHeight = window.innerHeight;
+    markdownItTOC.style = `max-height: ${innerHeight - 80 > 0 ? innerHeight - 80 : innerHeight}px`
+    addTocNumber(tocContent, '');
+  })();
+
+  document.addEventListener('scroll', function (e) {
+    if (lList.length <= 0) {
+      return;
+    }
+    let scrollTop = document.scrollingElement.scrollTop + 10;
+    let dir;
+
+    if (lastTop - scrollTop > 0) {
+      dir = 'up';
+    } else {
+      dir = 'down';
+    }
+
+    lastTop = scrollTop;
+    if (scrollTop <= 0) {
+      if (lastIndex >= 0 && lastIndex < hList.length) {
+        lList[lastIndex].classList.remove(activeClass);
+      }
+      return;
+    }
+
+    let current = 0, hasFind = false;
+    for (let i = 0; i < hList.length; i++) {
+      if (hList[i].offsetTop > scrollTop) {
+        current = i;
+        hasFind = true;
+        break;
+      }
+    }
+    if (!hasFind && scrollTop > lList[lList.length - 1].offsetTop) {
+      current = hList.length - 1;
+    } else {
+      current--;
+    }
+    if (dir === 'down') {
+      if (current > lastIndex) {
+        addActiveClass(current);
+        removeActiveClass(lastIndex)
+        lastIndex = current;
+        removeParentActiveClass();
+        lList[current] && addActiveLiElemment(lList[current].parentElement, tocContent);
+      }
+    } else {
+      if (current < lastIndex) {
+        addActiveClass(current);
+        removeActiveClass(lastIndex);
+        lastIndex = current;
+        removeParentActiveClass();
+        lList[current] && addActiveLiElemment(lList[current].parentElement, tocContent);
+      }
+    }
+  });
+
+
+  window.addEventListener('load', function () {
+    showToc();
+    document.querySelector('#sidebar').style = 'display: block;';
+    tocWrapper.classList.add('toc-active');
+    setTimeout(function () {
+      if ("createEvent" in document) {
+        let evt = document.createEvent("HTMLEvents");
+        evt.initEvent("scroll", false, true);
+        document.dispatchEvent(evt);
+      }
+      else {
+        document.fireEvent("scroll");
+      }
+    }, 500)
+  })
+
+</script>
+            </div>
+          
+        
+      </div>
+    </div>
+  
+</div>
+<script>
+  const SIDEBAR_TITLE_ACTIVE = 'sidebar-title-active';
+  const SIDEBAR_BODY_ACTIVE = 'sidebar-body-active';
+  const SLIDE_UP_IN = 'slide-up-in';
+
+  let sidebar = document.querySelector('#sidebar'),
+  tocSideBar = document.querySelector('#tocSideBar'),
+  metaSideBar = document.querySelector('#metaSideBar'),
+  postToc = document.querySelector('#post_toc'),
+  postSiteMeta = document.querySelector('#post_side_meta'),
+  sidebarTitle = document.querySelector('.sidebar-title'),
+  sidebarBody = document.querySelector('#sidebar_body');
+
+  tocSideBar && tocSideBar.addEventListener('click', (e) => {
+    toggleSidebar(e);
+  });
+
+  metaSideBar && metaSideBar.addEventListener('click', (e) => {
+    toggleSidebar(e);
+  });
+
+  function toggleSidebar(e) {
+    let currentTitle = document.querySelector("."+SIDEBAR_TITLE_ACTIVE);
+    if (currentTitle == e.srcElement) {
+      return ;
+    }
+    let current, showElement, hideElement;
+    if (e.srcElement == metaSideBar) {
+      showElement = postSiteMeta;
+      hideElement = postToc;
+    } else if (e.srcElement == tocSideBar){
+      showElement = postToc;
+      hideElement = postSiteMeta;
+    }
+    currentTitle.classList.remove(SIDEBAR_TITLE_ACTIVE);
+    e.srcElement.classList.add(SIDEBAR_TITLE_ACTIVE);
+
+    jQuery.Velocity(hideElement, 'stop');
+    jQuery.Velocity(hideElement, 'transition.slideUpOut', {
+      display: 'none',
+      duration: 200,
+      complete: function () {
+        jQuery.Velocity(showElement, 'transition.slideDownIn', {
+          duration: 200
+        });
+      }
+    })
+    hideElement.classList.remove(SIDEBAR_BODY_ACTIVE);
+    showElement.classList.add(SIDEBAR_BODY_ACTIVE);
+  }
+
+  postToc && postToc.addEventListener('transitionend', function() {
+    this.classList.remove(SLIDE_UP_IN);
+  });
+
+  if (sidebarBody) {
+    if (sidebarBody.classList.contains('pisces') || sidebarBody.classList.contains('gemini')) {
+      let hasFix = false;
+      let scrollEl = document.querySelector('.main-continer');
+      let limitTop = document.querySelector('#nav_ul').children.length * 42 + 162;
+      window.addEventListener('scroll', function(e) {
+        if (document.scrollingElement.scrollTop >= limitTop) {
+          if (!hasFix) {
+            sidebar.classList.add('sidebar-fixed');
+            hasFix = true;
+          }
+        } else {
+          if (hasFix) {
+            sidebar.classList.remove('sidebar-fixed');
+            hasFix = false;
+          }
+        }
+      });
+    }
+  }
+  
+</script>
+        <div class="section-box box-shadow-wrapper">
+          <div class="section bg-color post post-page">
+            <section class="post-header">
+  <h1 class="post-title">
+    <a class="post-title-link" href="/wo-de-quan-jia-shu-ju-bei-fen-fang-an/"> 我的全家数据备份方案 </a>
+  </h1>
+  <div class="post-meta">
+    
+    <span class="meta-item pc-show">
+      <i class="fa fa-calendar-o"></i>
+      <span class="language" data-lan="publish">发布于</span>
+      <span class="publish-time" data-t="2025-05-15T22:53:16+08:00">2025-05-15</span>
+      <span class="post-meta-divider pc-show">|</span>
+    </span>
+    
+    <span class="meta-item">
+      <i class="fa fa-folder-o"></i>
+      <span class="pc-show language" data-lan="category-in">标签:</span>
+       
+      <a href="/tag/zpaqfranz/"> <span>zpaqfranz</span> </a>、   
+      <a href="/tag/zpaq/"> <span>ZPAQ</span> </a>、   
+      <a href="/tag/windows/"> <span>Windows</span> </a>、   
+      <a href="/tag/Yc0GEjDZD/"> <span>备份工具</span> </a>、   
+      <a href="/tag/tag-YM7FFt/">
+        <span>备份</span>
+      </a>
+       
+    </span>
+    <span class="post-meta-divider">|</span>
+    
+    <span class="meta-item">
+      <i class="fa fa-clock-o"></i>
+      <span
+        >6<span class="language" data-lan="minute"
+          >分钟</span
+        ></span
+      >
+    </span>
+    <span class="meta-item">
+      <span class="post-meta-divider">|</span>
+      <i class="fa fa-file-word-o"></i>
+      <span
+        >3754<span class="pc-show language" data-lan="words"
+          >字数</span
+        ></span
+      >
+    </span>
+    
+  </div>
+</section>
+
+            <div class="post-body next-md-body" id="post_body">
+              <blockquote>
+<p>我曾经在 2020 年硬盘损坏过一次，因为一些原因，备份也有很久没更新，导致一些文件丢失。现在我可能对备份这种事情有一点神经质，但是我就是犯过错才会想着不要再犯错。本文将介绍我的 321 备份方案，321备份 即：存储最少 3 份完整文件，一份原件加上两份拷贝；将文件起码保持在 2 种不同的介质上；将 1 份拷贝保存在异地。本文将记录我神经质的花费大量时间弄的备份方案。从个人数据备份，辐射到全家数据备份。</p>
+</blockquote>
+<h1 id="数据的整合">数据的整合</h1>
+<p>这部分是最简单的，我直接在我的 Windows Server 上安装 <a href="https://syncthing.net/">Syncthing</a> 并给家里每个人创建一个文件夹，并设置仅接收和简单的版本控制。在设备安装 Syncthing 设置仅发送。这样全家的数据都整合到我的 Windows Server 上。<br />
+<img src="https://blog.ba7lcy.com/post-images/1747818541705.jpg" alt="" /><br />
+<img src="https://blog.ba7lcy.com/post-images/1747818546347.jpg" alt="" /><br />
+<img src="https://blog.ba7lcy.com/post-images/1747818550071.jpg" alt="" /><br />
+<img src="https://blog.ba7lcy.com/post-images/1747818555784.jpg" alt="" /><br />
+简单来说就是用同步软件把文件单向同步到一个地方</p>
+<h1 id="一个最重要原则">一个最重要原则</h1>
+<p><a href="https://www.chiphell.com/thread-2524635-1-1.html">思路来源</a><br />
+首先要知道，自己要备份什么？数据也要分上中下等<br />
+上等：自己产生的数据，比如自己拍的照片、毕业的相册、自己画的图纸等，我一般称为自己拉的屎。<br />
+中等：较难寻找的资源，比较麻烦下回来的资源，比如爬虫下载的漫画<br />
+下等：烂大街的影视剧，丢了花点时间重新下，raid0 我都不在乎，就是炸了浪费时间下载回来</p>
+<p>分好上中下等数据之后，开始选择备份方式<br />
+上等数据无疑要 321 备份原则<br />
+中等数据简单上传网盘<br />
+下等数据不备份</p>
+<h1 id="3存储最少-3-份完整文件一份原件加上两份拷贝">3：存储最少 3 份完整文件，一份原件加上两份拷贝</h1>
+<p>这是最简单的一个环节，原件存储在我的电脑上，我有专门存放归档的文件夹，里面文件基本上不会有修改了。只要把文件夹里面整理好，后续只要按分类添加就行<br />
+<img src="https://blog.ba7lcy.com/post-images/1747321458492.jpg" alt="" /><br />
+有数据添加进去，使用 <a href="https://freefilesync.org/download.php">FreeFileSync</a> 同步到我的 Windows Server 里面。可以用该工具生成脚本，加入 Windows 的定时计划内，我在公司也用这个软件，每天画的图，下班前十分钟同步到公司的服务器上。</p>
+<p>第二份备份就是手动的了。我有两块移动硬盘，定时把备份存进去。移动硬盘当冷备份一定要选机械硬盘，要不然<span style="color: red;"> SSD 长时间不通电数据丢失等于没备份。</span></p>
+<h1 id="2-两种不同存储介质">2： 两种不同存储介质</h1>
+<p>不同存储介质这个很好理解，机械硬盘、固态硬盘（<span style="color: red;">再次提醒数据不用放在长时间不通电的固态硬盘上</span>）还有防潮箱里的光盘、磁带，甚至是软盘、磁鼓，或者把数据刻在石头上。</p>
+<h1 id="1一份异地备份">1：一份异地备份</h1>
+<p>很多比我富裕的朋友在同一座城市可能有好几套房子，那么可以把每一套房子都放一个备份。这就是同城容灾<br />
+有些富裕的朋友说不定别的城市也有几套房子，那么可以传一份备份到别的城市的房子里。这就是异地容灾<br />
+那么还有更加富裕的朋友，同一座城市可能有好几套房子，别的城市也有几套房子，每一套房子都有一份备份。这就是两地三中心<br />
+（应该是这么说的吧，我也没做过这种项目，也是看网上这么说的 XD）</p>
+<p>当然，也有朋友跟我一样，比较贫穷，那么异地备份就选择云盘备份吧。国内云盘基本上都是 2T 起步，我基本够用了。目前我存了五份云备份，毕竟不能把鸡蛋放在一个篮子里。考虑到数据的隐私性，<del>我采用 <a href="https://alistgo.com/zh/guide/drivers/Crypt.html">Alist Crypt</a> 来上传完整的备份，使用<a href="https://github.com/duplicati/duplicati">Duplicati</a>分卷上传。</del></p>
+<p>20250807更新<br />
+鉴于 Alist 风波，我已经切换到 <a href="https://github.com/OpenListTeam/OpenList">Openlist</a><br />
+并且外网 <a href="https://github.com/duplicati/duplicati">Duplicati</a> 口碑不好，也转到 <a href="https://github.com/restic/restic">restic</a> 进行云备份，并采用 <a href="https://github.com/garethgeorge/backrest">Backrest</a> 进行管理。</p>
+<p>我目前使用的网盘，我基本上都是免费用户，就一个夸克是开淘宝 88VIP 送的会员</p>
+<table>
+<thead>
+<tr>
+<th>网盘名称</th>
+<th>单文件大小</th>
+<th>空间大小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>百度网盘</strong></td>
+<td>5GB</td>
+<td>2T</td>
+</tr>
+<tr>
+<td><strong>123云盘</strong></td>
+<td>100GB</td>
+<td>2T</td>
+</tr>
+<tr>
+<td><strong>115网盘</strong></td>
+<td>5GB</td>
+<td>9T (花十块钱买的初始号)</td>
+</tr>
+<tr>
+<td><strong>Onedrive E5</strong></td>
+<td>100GB</td>
+<td>单账号 5T</td>
+</tr>
+<tr>
+<td><strong>Microsoft 365 家庭版</strong></td>
+<td>100GB</td>
+<td>单账号 1T</td>
+</tr>
+<tr>
+<td><strong>夸克 88VIP</strong></td>
+<td>200GB</td>
+<td>6T</td>
+</tr>
+</tbody>
+</table>
+<p>当然，存网盘开个会员比直接买房子还是便宜，但是云盘有跑路风险，所以避免鸡蛋在一个篮子里，但是买篮子要钱，以及数据的隐私安全。这都是要考虑的。<br />
+云盘觉得不够专业的话，亚马逊的 S3 、腾讯的 COS、阿里的 OSS 也不是不能用。就是这个篮子比云盘贵一点，我没深入了解和使用过。<br />
+备份界有一句名言：“没有测试过恢复的备份，不叫备份。”我测试过云盘少量恢复数据，能跑通，我就没管了。现在每天抽取 Onedrive 1% 的数据检验。<br />
+<img src="https://blog.ba7lcy.com/post-images/1772026813656.jpg" alt="" /></p>
+<h1 id="补充">补充</h1>
+<p>（这部分暂时没有做，只是了解过，打算做的时候觉得自己为了备份已经魔怔了）<br />
+听说网盘会改变数据的 MD5，冷备份也会损坏部分文件块。这里可以使用 <a href="https://github.com/Yutaka-Sawada/MultiPar">MultiPar</a> 创建恢复文件，这里就不展开说了。我很多照片也没打包，创建起来时间太长，虽然能等，但是 DeepSeek 说“能上就上”就是一个锦上添花的作用，我还是舍去了。小文件多加上懒得打包。</p>
+<p>另外还有群友说的 <a href="https://github.com/zpaq/zpaq">zpaq</a> 和 <a href="https://github.com/fcorbelli/zpaqfranz">zpaqfranz</a> 前两篇也写了一点。但是有些弄不明白，大佬都是用 backup 命令备份。这个我真不太懂，没啥中文资料。</p>
+<p>20250522更新：已经加上恢复文件，根据 DeepSeek 推荐创建分块大小<br />
+分块大小推荐：<br />
+小文件（&lt;1MB）：分块大小设为 1M<br />
+混合文件：分块大小设为 4M<br />
+大文件（&gt;100MB）：分块大小设为 16M<br />
+另外询问了  DeepSeek 全部阵亡的可能性<br />
+<img src="https://blog.ba7lcy.com/post-images/1747908766952.png" alt="" /><br />
+已经是闲的蛋疼了</p>
+<p>20250807更新：除了云以外，本地的也已经存了一份恢复文件。</p>
+<p>20260127更新：哔哩哔哩群晖官号发了<a href="https://www.bilibili.com/video/BV1666KBDEz2">《从有备份到敢恢复-解读 2026 灾备新国标》</a>，其实我在两种不同存储介质不同介质中没提，我有用 100G 的蓝光盘来存储数据。因为我之前在学校的时候，知道我们上交的所有作业，都会压缩打包刻盘。我就在此基础上用 WinRar 添加恢复记录打包刻盘，防止病毒损坏。不过我离线的备份也有两三份，无所谓了。当然，我数据少，要是多了，再想办法吧。</p>
+
+            </div>
+            
+            
+              <div class="post-footer">
+  <ul class="post-copyright">
+    <li class="post-copyright-author">
+      <strong class="language" data-lan="author">本文作者：</strong>
+      BA7LCY
+    </li>
+    <li class="post-copyright-link">
+      <strong class="language" data-lan="link">本文链接：</strong>
+      <a href="/wo-de-quan-jia-shu-ju-bei-fen-fang-an/" title="我的全家数据备份方案">/wo-de-quan-jia-shu-ju-bei-fen-fang-an/</a>
+    </li>
+    <li class="post-copyright-license">
+      <strong class="language" data-lan="copyright">版权声明： </strong>
+      本博客所有文章除特别声明外，均采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i> BY-NC-SA</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+  <div class="tags">
+    
+      <a href="/tag/zpaqfranz/"># zpaqfranz</a>
+    
+      <a href="/tag/zpaq/"># ZPAQ</a>
+    
+      <a href="/tag/windows/"># Windows</a>
+    
+      <a href="/tag/Yc0GEjDZD/"># 备份工具</a>
+    
+      <a href="/tag/tag-YM7FFt/"># 备份</a>
+    
+  </div>
+  <div class="nav">
+    <div class="nav-prev">
+      
+        <i class="fa fa-chevron-left"></i>
+        <a class="nav-pc-next" title="Windows Server 2022 硬盘休眠有关测试" href="/windows-server-2022-ying-pan-xiu-mian-you-guan-ce-shi/">Windows Server 2022 硬盘休眠有关测试</a class="nav-pc-next">
+        <a class="nav-mobile-prev" title="Windows Server 2022 硬盘休眠有关测试" href="/windows-server-2022-ying-pan-xiu-mian-you-guan-ce-shi/">上一篇</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a class="nav-pc-next" title="zpaqfranz Wiki 部分中文机翻" href="/zpaqfranz-wiki-bu-fen-zhong-wen-ji-fan/">zpaqfranz Wiki 部分中文机翻</a>
+        <a class="nav-mobile-next" title="zpaqfranz Wiki 部分中文机翻" href="/zpaqfranz-wiki-bu-fen-zhong-wen-ji-fan/">下一篇</a>
+        <i class="fa fa-chevron-right"></i>
+      
+    </div>
+  </div>
+</div>
+            
+            
+  
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-box">
+  <footer class="footer">
+    <center id="runTimeBox">
+      已运行:<span id="run_time"></span>
+    </center>
+    <span id="busuanzi_container_site_pv">浏览数:<span id="busuanzi_value_site_pv"></span> 次</span>
+    <span class="post-meta-divider">|</span>
+    <span id="busuanzi_container_site_uv">访客数:<span id="busuanzi_value_site_uv"></span> 人</span>
+
+    <script>
+      BirthDay = new Date('2018-08-08');
+      if (BirthDay.getTime()) {
+        function runTime() {
+          str = "";
+          today = new Date();
+          timeold = today.getTime() - BirthDay.getTime();
+          msPerDay = 24 * 60 * 60 * 1000;
+          e_daysold = timeold / msPerDay;
+          daysold = Math.floor(e_daysold);
+          str += daysold + "天";
+          return str;
+        }
+        setInterval(function () {
+          $("#run_time").html(runTime());
+        }, 1000);
+      } else {
+        document.querySelector('.footer').removeChild(document.querySelector('#runTimeBox'));
+      }
+    </script>
+    <div class="poweredby">
+      Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a>
+    </div>
+  </footer>
+  
+    
+        <div class="pisces back-to-top" id="back_to_top">
+          <i class="fa fa-arrow-up"></i>
+          
+            <span class="scrollpercent"> <span id="back_to_top_text">0</span>% </span>
+            
+        </div>
+        
+          
+            
+              <div class="bg-img">
+                <img src="https://dailybing.com/api/v1" alt="" onerror="this.style.display='none'" />
+              </div>
+              
+                
+                  
+                        
+</div>
+<script>
+  let sideBarOpen = "sidebar-open";
+  let body = document.body;
+  let back2Top = document.querySelector("#back_to_top"),
+    back2TopText = document.querySelector("#back_to_top_text"),
+    drawerBox = document.querySelector("#drawer_box"),
+    rightSideBar = document.querySelector(".sidebar"),
+    viewport = document.querySelector("body");
+
+  function scrollAnimation(currentY, targetY) {
+    let needScrollTop = targetY - currentY;
+    let _currentY = currentY;
+    setTimeout(() => {
+      const dist = Math.ceil(needScrollTop / 10);
+      _currentY += dist;
+      window.scrollTo(_currentY, currentY);
+      if (needScrollTop > 10 || needScrollTop < -10) {
+        scrollAnimation(_currentY, targetY);
+      } else {
+        window.scrollTo(_currentY, targetY);
+      }
+    }, 1);
+  }
+
+  back2Top.addEventListener("click", function (e) {
+    scrollAnimation(document.scrollingElement.scrollTop, 0);
+    e.stopPropagation();
+    return false;
+  });
+
+  window.addEventListener("scroll", function (e) {
+    let percent =
+      (document.scrollingElement.scrollTop /
+        (document.scrollingElement.scrollHeight -
+          document.scrollingElement.clientHeight)) *
+      100;
+    if (percent > 1 && !back2Top.classList.contains("back-top-active")) {
+      back2Top.classList.add("back-top-active");
+    }
+    if (percent == 0) {
+      back2Top.classList.remove("back-top-active");
+    }
+    if (back2TopText) {
+      back2TopText.textContent = Math.floor(percent);
+    }
+  });
+
+  let hasCacu = false;
+  window.addEventListener("resize", function (e) {
+    calcuHeight();
+  });
+
+  function calcuHeight() {
+    // 动态调整站点概览高度
+    if (
+      (!hasCacu && back2Top.classList.contains("pisces")) ||
+      back2Top.classList.contains("gemini")
+    ) {
+      let sideBar = document.querySelector(".sidebar");
+      let navUl = document.querySelector("#site_nav");
+      sideBar.style =
+        "margin-top:" + (navUl.offsetHeight + navUl.offsetTop + 15) + "px;";
+      hasCacu = true;
+    }
+  }
+  calcuHeight();
+
+  let open = false,
+    MOTION_TIME = 300,
+    RIGHT_MOVE_DIS = "320px";
+
+  if (drawerBox) {
+    let rightMotions = document.querySelectorAll(".right-motion");
+    let right = drawerBox.classList.contains("right");
+
+    let transitionDir = right
+      ? "transition.slideRightIn"
+      : "transition.slideLeftIn";
+
+    let openProp, closeProp;
+    if (right) {
+      openProp = {
+        paddingRight: RIGHT_MOVE_DIS,
+      };
+      closeProp = {
+        paddingRight: "0px",
+      };
+    } else {
+      openProp = {
+        paddingLeft: RIGHT_MOVE_DIS,
+      };
+      closeProp = {
+        paddingLeft: "0px",
+      };
+    }
+
+    drawerBox.onclick = function () {
+      open = !open;
+      jQuery.Velocity(rightSideBar, "stop");
+      jQuery.Velocity(viewport, "stop");
+      jQuery.Velocity(rightMotions, "stop");
+      if (open) {
+        jQuery.Velocity(
+          rightSideBar,
+          {
+            width: RIGHT_MOVE_DIS,
+          },
+          {
+            duration: MOTION_TIME,
+            begin: function () {
+              jQuery.Velocity(rightMotions, transitionDir, {});
+            },
+          }
+        );
+        jQuery.Velocity(viewport, openProp, {
+          duration: MOTION_TIME,
+        });
+      } else {
+        jQuery.Velocity(
+          rightSideBar,
+          {
+            width: "0px",
+          },
+          {
+            duration: MOTION_TIME,
+            begin: function () {
+              jQuery.Velocity(rightMotions, {
+                opacity: 0,
+              });
+            },
+          }
+        );
+        jQuery.Velocity(viewport, closeProp, {
+          duration: MOTION_TIME,
+        });
+      }
+      for (let i = 0; i < drawerBox.children.length; i++) {
+        drawerBox.children[i].classList.toggle("muse-line");
+      }
+      drawerBox.classList.toggle(sideBarOpen);
+    };
+  }
+
+  // 链接跳转
+  let newWindow = "true";
+  if (newWindow === "true") {
+    let links = document.querySelectorAll(".post-body a");
+    links.forEach((item) => {
+      if (!item.classList.contains("btn")) {
+        item.setAttribute("target", "_blank");
+      }
+    });
+  }
+
+  let faSearch = document.querySelector("#fa_search");
+  faSearch &&
+    faSearch.addEventListener("click", function () {
+      document.querySelector("#search_mask").style = "";
+    });
+
+  // 代码高亮
+  hljs.initHighlightingOnLoad();
+
+  // 离开当前页title变化
+  var leaveTitle = "";
+  var normal_title = document.title;
+  if (leaveTitle) {
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState == "hidden") {
+        normal_title = document.title;
+        document.title = leaveTitle;
+      } else {
+        document.title = normal_title;
+      }
+    });
+  }
+</script>
+
+<link rel="stylesheet" href="/media/css/jquery.fancybox.css" />
+<script src="/media/js/jquery.fancybox.js"></script>
+
+<script>
+  let images = document.querySelectorAll(".section img");
+  images.forEach((image) => {
+    var parent = image.parentElement;
+    var next = image.nextElementSibling;
+    parent.removeChild(image);
+    var aelem = document.createElement("a");
+    aelem.href = image.src;
+    aelem.dataset["fancybox"] = "images";
+    aelem.dataset["rel"] = "fancybox-button";
+    aelem.classList.add("fancybox");
+    aelem.appendChild(image);
+    parent.insertBefore(aelem, next);
+  });
+</script>
+    
+  </div>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: next-pro v0.4.1 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+
+  <div class="search-mask" id="search_mask" style="display: none;">
+  <div class="search-box">
+    <div class="search-title">
+      <i class="fa fa-search"></i>
+      <div class="input-box">
+        <input id="search" type="text" class="language" data-lan="search" placeholder="搜索">
+      </div>
+      <i id="close" class="fa fa-times-circle"></i>
+    </div>
+    <div class="stat-box">
+      <span id="stat_count">0</span><span class="language" data-lan="stat">条相关条目，使用了</span><span id="stat_times">0</span><span class="language" data-lan="stat-time">毫秒</span>
+      <hr>
+    </div>
+    <div class="result" id="result">
+    </div>
+    <div class="page">
+      <div id="page_ul"></div>
+    </div>
+  </div>
+</div>
+<script>
+  !function () {
+    let searchMask = document.querySelector('#search_mask');
+    let result = document.querySelector('#result');
+    let searchBox = document.querySelector('#search');
+    let statCount = document.querySelector('#stat_count');
+    let statTimes = document.querySelector('#stat_times');
+    let pageUl = document.querySelector('#page_ul');
+    let close = document.querySelector('#close');
+    
+    close.addEventListener('click', function() {
+      searchMask.style = 'display: none;'
+    })
+
+    let finds = [];
+    let contents = [];
+    let pageSize = 10;
+  fetch('/api/search.json').then(function (r) { return r.json() }).then(function (rows) {
+    contents = rows.map(function (row) { return { title: row.title, details: row.content || '', link: row.link } });
+    if (searchBox.value) searchBox.dispatchEvent(new Event('input'));
+  }).catch(function () { searchBox.placeholder = '搜索索引不可用'; });
+
+    function appendResults(page) {
+    result.textContent = ''; pageUl.textContent = '';
+    finds.slice(page*pageSize,(page+1)*pageSize).forEach(function (entry) {
+      if (!/^(https?:\/\/|\/)/.test(entry.link)) return;
+      const item=document.createElement('div'), a=document.createElement('a');
+      item.className='item'; a.className='result-title'; a.href=entry.link; a.textContent=entry.title;
+      item.appendChild(a); result.appendChild(item);
+    });
+    for (let i=0; i<Math.ceil(finds.length/pageSize); i++) {
+      const button=document.createElement('span'); button.textContent=i+1; button.className=i===page?'current':'';
+      button.onclick=function(){appendResults(i)};pageUl.appendChild(button);
+    }
+  }
+  function search(delay) {
+      let timer = null
+      return function () {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          let start = Date.now();
+          let segments = searchBox.value.split(' ').filter(c => c != '');
+          if (segments.length <= 0) {
+            return;
+          }
+          finds = [];
+          let htmlResult = '';
+          contents.forEach(content => {
+            let title = content.title;
+            let positions = [];
+            let find = false;
+            segments.forEach((segment) => {
+              if (content.title.includes(segment)) {
+                find = true;
+                positions.push({
+                  start: content.title.indexOf(segment),
+                  count: segment.length
+                })
+              } else if (content.details.includes(segment)) {
+                find = true;
+              }
+            });
+            if (find) {
+              finds.push({
+                title: content.title,
+                link: content.link,
+                positions
+              });
+            }
+          })
+          appendResults(0);
+          statCount.textContent = finds.length;
+          statTimes.textContent = Date.now() - start;
+        }, delay)
+      }
+    }
+    searchBox.addEventListener('input', search(200));
+  }()
+</script>
+
+<input hidden id="copy" />
+<script>
+  !function () {
+    let times = document.querySelectorAll('.publish-time');
+    for (let i = 0; i < times.length; i++) {
+      let date = times[i].dataset.t;
+      let time = Math.floor((new Date().getTime() - new Date(date).getTime()) / 1000);
+      if (time < 60) {
+        str = time + '秒之前';
+      } else if (time < 3600) {
+        str = Math.floor(time / 60) + '分钟之前';
+      } else if (time >= 3600 && time < 86400) {
+        str = Math.floor(time / 3600) + '小时之前';
+      } else if (time >= 86400 && time < 259200) {
+        str = Math.floor(time / 86400) + '天之前';
+      } else {
+        str = times[i].textContent;
+      }
+      times[i].textContent = str;
+    }
+  }();
+</script>
+
+<script>
+  let language = 'zh-cn';
+  if (language !== '') {
+    let map = new Map();
+    if (language === 'en') {
+      map.set('search', 'Search');
+      map.set('category', 'Categories');
+      map.set('article', 'Articles');
+      map.set('tag', 'Tags');
+      map.set('top', 'Top');
+      map.set('publish', 'published');
+      map.set('minute', ' minutes');
+      map.set('read-more', 'Read More');
+      map.set('view', 'View');
+      map.set('words', ' words');
+      map.set('category-in', 'category in');
+      map.set('preview', 'Meta');
+      map.set('index', 'Toc');
+      map.set('no-archives', "You haven't created yet");
+      map.set('archives', " articles in total");
+      map.set('cloud-tags', " tags in total");
+      map.set('copyright', "Copyright: ");
+      map.set('author', "Author: ");
+      map.set('link', "Link: ");
+      map.set('leave-message', "Leave a message");
+      map.set('format', "Links Format");
+      map.set('site-name', "Name: ");
+      map.set('site-link', "Link: ");
+      map.set('site-desc', "Desc: ");
+      map.set('stat', " related results, taking ");
+      map.set('stat-time', " ms");
+      map.set('site-img', "Image: ");
+    }
+
+    if (map.size > 0) {
+      let lanElems = document.querySelectorAll('.language');
+      lanElems.forEach(elem => {
+        let lan = elem.dataset.lan, text = map.get(lan);
+        if (elem.__proto__ === HTMLInputElement.prototype) {
+          elem.placeholder = text
+        } else {
+          if (elem.dataset.count) {
+            text = elem.dataset.count + text;
+          }
+          elem.textContent = text;
+        }
+      })
+    }
+  }
+
+  window.Clipboard = (function (window, document, navigator) {
+    var textArea,
+      copy;
+
+    // 判断是不是ios端
+    function isOS() {
+      return navigator.userAgent.match(/ipad|iphone/i);
+    }
+    //创建文本元素
+    function createTextArea(text) {
+      textArea = document.createElement('textArea');
+      textArea.value = text;
+      textArea.style.width = 0;
+      textArea.style.height = 0;
+      textArea.clientHeight = 0;
+      textArea.clientWidth = 0;
+      document.body.appendChild(textArea);
+    }
+    //选择内容
+    function selectText() {
+      var range,
+        selection;
+
+      if (isOS()) {
+        range = document.createRange();
+        range.selectNodeContents(textArea);
+        selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        textArea.setSelectionRange(0, 999999);
+      } else {
+        textArea.select();
+      }
+    }
+
+    //复制到剪贴板
+    function copyToClipboard() {
+      try {
+        document.execCommand("Copy")
+      } catch (err) {
+        alert("复制错误！请手动复制！")
+      }
+      document.body.removeChild(textArea);
+    }
+
+    copy = function (text) {
+      createTextArea(text);
+      selectText();
+      copyToClipboard();
+    };
+
+    return {
+      copy: copy
+    };
+  })(window, document, navigator);
+
+  function copyCode(e) {
+    if (e.srcElement.tagName === 'SPAN' && e.srcElement.classList.contains('copy-code')) {
+      let code = e.currentTarget.querySelector('code');
+      var text = code.innerText;
+      if (e.srcElement.textContent === '复制成功') {
+        return;
+      }
+      e.srcElement.textContent = '复制成功';
+      (function (elem) {
+        setTimeout(() => {
+          if (elem.textContent === '复制成功') {
+            elem.textContent = '复制代码'
+          }
+        }, 1000);
+      })(e.srcElement)
+      Clipboard.copy(text);
+    }
+  }
+
+  let pres = document.querySelectorAll('pre');
+  pres.forEach(pre => {
+    let code = pre.querySelector('code');
+    let copyElem = document.createElement('span');
+    copyElem.classList.add('copy-code');
+    copyElem.textContent = '复制代码';
+    pre.appendChild(copyElem);
+    pre.onclick = copyCode
+  })
+
+</script>
+<style>@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style>
+
+
+
+
+
+</html>

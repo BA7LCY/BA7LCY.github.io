@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="keywords" content="一个记录折腾过程的博客">
+<meta name="description" content="纸上得来终觉浅，绝知此事要躬行">
+<meta name="theme-color" content="#212529">
+<meta name="generator" content="Gridea Pro 1.4.0">
+<title>一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q） | BA7LCY的记事本</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1798732048">
+<link rel="stylesheet" href="/media/css/pisces.css">
+<link rel="stylesheet" href="/media/fonts/font-awesome.css">
+<link
+  href="//fonts.loli.net/css?family=Monda:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|Rosario:300,300italic,400,400italic,700,700italic|PT Mono:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext"
+  rel="stylesheet" type="text/css">
+
+<link href="/media/hljs/styles/default.css"
+  rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/main.css">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+<script src="/media/js/jquery.js"></script>
+<script src="/media/hljs/highlight.js"></script>
+<script src="/media/js/velocity.min.js"></script>
+<style>
+.main-title,.subtitle,.nav-item,.pisces .sidebar,.gemini .sidebar,.post,.page,.tag-year,.tag-archive-node,.tag-post-node,.cloud-tag{opacity:1!important}
+.brand,.pisces .main-title,.pisces .subtitle{top:0!important;opacity:1!important}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes next-enter{from{transform:translateY(-6px)}to{transform:translateY(0)}}
+ .post,.nav-item,.tag-archive-node{animation:next-enter .28s ease-out}
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css"
+  integrity="sha384-zB1R0rpPzHqg7Kpt0Aljp8JPLqbXI3bhnPWROx27a9N0Ll6ZP/+DiW/UqRcLbRjq" crossorigin="anonymous">
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"
+  integrity="sha384-y23I5Q6l+B6vatafAwxRu/0oK/79VlbSz7Q9aiSZUvyWYIYsd+qj+o24G5ZU2zJz" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-kWPLUVMOks5AQFrykwIup5lo0m3iMkkHrD0uJ4H5cjeGihAutqP0yW0J6dpFiVkI" crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"></script>
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123786485-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'UA-123786485-1');
+</script>
+
+
+
+
+  <meta name="description" content="一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q）" />
+  <meta name="keywords" content="docker" />
+<meta name="description" content="CQ-picfinder-robot是一个由綺凜博主使用Nodejs编写的酷Q机器人插件，本文根据Rat&amp;rsquo;s的文章搭建 Github地址：https://github.com/Tsuk1ko/CQ-picfinder-robot 安装 说明：该插&amp;hellip;">
+<link rel="canonical" href="https://blog.ba7lcy.com/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q）","url":"https://blog.ba7lcy.com/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/","description":"CQ-picfinder-robot是一个由綺凜博主使用Nodejs编写的酷Q机器人插件，本文根据Rat\u0026rsquo;s的文章搭建 Github地址：https://github.com/Tsuk1ko/CQ-picfinder-robot 安装 说明：该插\u0026hellip;","datePublished":"2019-06-16T21:08:38+08:00","dateModified":"2026-12-31T22:49:52+08:00","author":{"@type":"Person","name":"BA7LCY的记事本","url":"https://blog.ba7lcy.com/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://blog.ba7lcy.com/gravatar-default"},"name":"BA7LCY的记事本"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://blog.ba7lcy.com","name":"BA7LCY的记事本","position":1},{"@type":"ListItem","item":"https://blog.ba7lcy.com/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/","name":"一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q）","position":2}]}</script>
+<meta property="og:title" content="一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q）">
+<meta property="og:description" content="CQ-picfinder-robot是一个由綺凜博主使用Nodejs编写的酷Q机器人插件，本文根据Rat&amp;rsquo;s的文章搭建 Github地址：https://github.com/Tsuk1ko/CQ-picfinder-robot 安装 说明：该插&amp;hellip;">
+<meta property="og:url" content="https://blog.ba7lcy.com/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BA7LCY的记事本">
+<meta property="og:image" content="https://blog.ba7lcy.com/gravatar-default">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://blog.ba7lcy.com/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/">
+<meta name="twitter:title" content="一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q）">
+<meta name="twitter:description" content="CQ-picfinder-robot是一个由綺凜博主使用Nodejs编写的酷Q机器人插件，本文根据Rat&amp;rsquo;s的文章搭建 Github地址：https://github.com/Tsuk1ko/CQ-picfinder-robot 安装 说明：该插&amp;hellip;">
+<meta name="twitter:image" content="https://blog.ba7lcy.com/gravatar-default">
+</head>
+
+<body>
+  <div class="head-top-line"></div>
+  <div class="header-box">
+    
+<div class="pisces">
+  <header class="header  ">
+    <div class="blog-header box-shadow-wrapper bg-color " id="header">
+      <div class="nav-toggle" id="nav_toggle">
+        <div class="toggle-box">
+          <div class="line line-top"></div>
+          <div class="line line-center"></div>
+          <div class="line line-bottom"></div>
+        </div>
+      </div>
+      <div class="site-meta">       
+        <div class="site-title">
+          
+            <a href="/" class="brand">
+              <span>BA7LCY的记事本</span>
+            </a>  
+          
+        </div>
+        
+          <p class="subtitle">大部分人不想长大，只是没法继续当一个小孩子罢了。</p>
+        
+      </div>
+      <nav class="site-nav" id="site_nav">
+        <ul id="nav_ul">
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/" target="_self">
+                  <i class="fa fa-home"></i> 首页
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/post" target="_self">
+                  <i class="fa fa-book"></i> 博客
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/archives" target="_self">
+                  <i class="fa fa-archive"></i> 归档
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/tags" target="_self">
+                  <i class="fa fa-tags"></i> 标签
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/links" target="_self">
+                  <i class="fa fa-address-book"></i> 友链
+                </a>
+              
+            </li>
+          
+            
+            <li class="nav-item ">
+              
+              
+                <a href="/about" target="_self">
+                  <i class="fa fa-user"></i> 关于
+                </a>
+              
+            </li>
+          
+          
+            <li id="fa_search" class="nav-item">
+              <a href="javascript:void(0);">
+                <i class="fa fa-search"></i> <span class="language" data-lan="search">搜索</span>
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<script type="text/javascript"> 
+ 
+  let showNav = true;
+
+  let navToggle = document.querySelector('#nav_toggle'),
+  siteNav = document.querySelector('#site_nav');
+  
+  function navClick() {
+    let sideBar = document.querySelector('.sidebar');
+    let navUl = document.querySelector('#nav_ul');
+    navToggle.classList.toggle('nav-toggle-active');
+    siteNav.classList.toggle('nav-menu-active');
+    if (siteNav.classList.contains('nav-menu-active')) {
+      siteNav.style = "height: " + (navUl.children.length * 42) +"px !important";
+    } else {
+      siteNav.style = "";
+    }
+  }
+
+  navToggle.addEventListener('click',navClick);  
+</script>
+  </div>
+  <div class="main-continer">
+    
+    <div
+      class="section-layout pisces ">
+      <div class="section-layout-wrapper">
+        
+
+<div class="sidebar">
+  
+    <div class="sidebar-box box-shadow-wrapper bg-color right-motion" id="sidebar">
+      
+        <div class="post-list-sidebar">
+          <div class="sidebar-title">
+            <span id="tocSideBar" class="sidebar-title-item sidebar-title-active language" data-lan="index">文章目录</span>
+            <span id="metaSideBar" class="sidebar-title-item language" data-lan="preview">站点概览</span>
+          </div>
+        </div>
+      
+      <div class="sidebar-body pisces" id="sidebar_body">
+        
+          
+            <div class="post-side-meta" id="post_side_meta">
+              
+<div class="sidebar-wrapper box-shadow-wrapper bg-color">
+  <div class="sidebar-item">
+    <img class="site-author-image right-motion" src="/images/avatar.png"/>
+    <p class="site-author-name">BA7LCY</p>
+    
+  </div>
+  <div class="sidebar-item side-item-stat right-motion">
+    <div class="sidebar-item-box">
+      <a href="/archives/">
+        
+        <span class="site-item-stat-count">81</span>
+        <span class="site-item-stat-name language" data-lan="article">文章</span>
+      </a>
+    </div>
+    <div class="sidebar-item-box">
+      <a href="/tags/">
+        <span class="site-item-stat-count">72</span>
+        <span class="site-item-stat-name language" data-lan="tag">标签</span>
+      </a>
+    </div>
+  </div>
+  
+    
+      <div class="sidebar-item">
+        <span class="site-item-rss">
+            <i class="fa fa-rss"></i>
+            <a href="https://blog.ba7lcy.com/atom.xml" target="_blank">RSS</a>
+        </span>
+      </div>
+    
+  
+  
+
+
+
+</div>
+            </div>
+            <div class="post-toc sidebar-body-active" id="post_toc" style="opacity: 1;">
+              <div class="toc-box right-motion">
+  <div class="toc-wrapper auto-number auto"
+    id="toc_wrapper">
+    <ul class="markdownIt-TOC"><li><a href="#安装">安装</a><ul><li><a href="#安装docker">安装Docker：</a></li><li><a href="#安装coolq">安装CoolQ：</a></li><li><a href="#安装nodejs">安装Nodejs</a></li><li><a href="#安装cq-picfinder-robot">安装CQ-picfinder-robot</a></li></ul></li><li><a href="#使用">使用</a><ul><li><a href="#日常使用">日常使用</a></li><li><a href="#搜图模式">搜图模式</a></li><li><a href="#处理好友申请">处理好友申请</a></li><li><a href="#手动同意进群申请">手动同意进群申请</a></li><li><a href="#封禁用户群组">封禁用户/群组</a></li><li><a href="#说明">说明</a></li></ul></li></ul>
+  </div>
+</div>
+
+<script>
+
+  let lastTop = 0, lList = [], hList = [], postBody, lastIndex = -1;
+  let active = 'active-show', activeClass = 'active-current';
+  let tocWrapper = document.querySelector('#toc_wrapper');
+  let tocContent = tocWrapper.children[0];
+  let autoNumber = tocWrapper && tocWrapper.classList.contains('auto-number');
+
+  function addTocNumber(elem, deep) {
+    if (!elem) {
+      return;
+    }
+    let prop = elem.__proto__;
+
+    if (prop === HTMLUListElement.prototype) {
+      for (let i = 0; i < elem.children.length; i++) {
+        addTocNumber(elem.children[i], deep + (i + 1) + '.');
+      }
+    } else if (prop === HTMLLIElement.prototype) {
+      // 保存li元素
+      if (elem.children[0] && elem.children[0].__proto__ === HTMLAnchorElement.prototype) {
+        lList.push(elem);
+      }
+      for (let i = 0; i < elem.children.length; i++) {
+        let cur = elem.children[i];
+        if (cur.__proto__ === HTMLAnchorElement.prototype) {
+          if (autoNumber) {
+            cur.text = deep + ' ' + cur.text;
+          }
+        } else if (cur.__proto__ === HTMLUListElement.prototype) {
+          addTocNumber(cur, deep);
+        }
+      }
+    }
+  }
+
+  function removeParentActiveClass() {
+    let parents = tocContent.querySelectorAll('.' + active)
+    parents.forEach(function (elem) {
+      elem.classList.remove(active);
+    });
+  }
+
+  function addActiveClass(index) {
+    if (index >= 0 && index < hList.length) {
+      lList[index].classList.add(activeClass);
+    }
+  }
+
+  function removeActiveClass(index) {
+    if (index >= 0 && index < hList.length) {
+      lList[index].classList.remove(activeClass);
+    }
+  }
+
+  function addActiveLiElemment(elem, parent) {
+    if (!elem || elem === parent) {
+      return;
+    } else {
+      if (elem.__proto__ === HTMLLIElement.prototype) {
+        elem.classList.add(active);
+      }
+      addActiveLiElemment(elem.parentElement, parent);
+    }
+  }
+
+  function showToc() {
+    if (tocWrapper) {
+      postBody = document.querySelector('#post_body');
+      for (let i = 0; i < postBody.children.length; i++) {
+        if (postBody.children[i].__proto__ === HTMLHeadingElement.prototype) {
+          hList.push(postBody.children[i]);
+        }
+      }
+      if (tocWrapper.classList.contains('compress')) {
+        tocContent.classList.add('closed');
+      } else if (tocWrapper.classList.contains('no_compress')) {
+        tocContent.classList.add('expanded');
+      } else {
+        if (hList.length > 10) {
+          active = 'active-hidden'
+          tocContent.classList.add('closed');
+        } else {
+          tocContent.classList.add('expanded');
+        }
+      }
+    }
+  }
+
+  (function () {
+    // 处理不是从#一级标题开始目录
+    if (tocContent.children.length === 1 && tocContent.children[0].__proto__ === HTMLLIElement.prototype) {
+      let con = tocContent.children[0].children[0];
+      tocContent.innerHTML = con.innerHTML;
+    }
+    let markdownItTOC = document.querySelector('.markdownIt-TOC');
+    let innerHeight = window.innerHeight;
+    markdownItTOC.style = `max-height: ${innerHeight - 80 > 0 ? innerHeight - 80 : innerHeight}px`
+    addTocNumber(tocContent, '');
+  })();
+
+  document.addEventListener('scroll', function (e) {
+    if (lList.length <= 0) {
+      return;
+    }
+    let scrollTop = document.scrollingElement.scrollTop + 10;
+    let dir;
+
+    if (lastTop - scrollTop > 0) {
+      dir = 'up';
+    } else {
+      dir = 'down';
+    }
+
+    lastTop = scrollTop;
+    if (scrollTop <= 0) {
+      if (lastIndex >= 0 && lastIndex < hList.length) {
+        lList[lastIndex].classList.remove(activeClass);
+      }
+      return;
+    }
+
+    let current = 0, hasFind = false;
+    for (let i = 0; i < hList.length; i++) {
+      if (hList[i].offsetTop > scrollTop) {
+        current = i;
+        hasFind = true;
+        break;
+      }
+    }
+    if (!hasFind && scrollTop > lList[lList.length - 1].offsetTop) {
+      current = hList.length - 1;
+    } else {
+      current--;
+    }
+    if (dir === 'down') {
+      if (current > lastIndex) {
+        addActiveClass(current);
+        removeActiveClass(lastIndex)
+        lastIndex = current;
+        removeParentActiveClass();
+        lList[current] && addActiveLiElemment(lList[current].parentElement, tocContent);
+      }
+    } else {
+      if (current < lastIndex) {
+        addActiveClass(current);
+        removeActiveClass(lastIndex);
+        lastIndex = current;
+        removeParentActiveClass();
+        lList[current] && addActiveLiElemment(lList[current].parentElement, tocContent);
+      }
+    }
+  });
+
+
+  window.addEventListener('load', function () {
+    showToc();
+    document.querySelector('#sidebar').style = 'display: block;';
+    tocWrapper.classList.add('toc-active');
+    setTimeout(function () {
+      if ("createEvent" in document) {
+        let evt = document.createEvent("HTMLEvents");
+        evt.initEvent("scroll", false, true);
+        document.dispatchEvent(evt);
+      }
+      else {
+        document.fireEvent("scroll");
+      }
+    }, 500)
+  })
+
+</script>
+            </div>
+          
+        
+      </div>
+    </div>
+  
+</div>
+<script>
+  const SIDEBAR_TITLE_ACTIVE = 'sidebar-title-active';
+  const SIDEBAR_BODY_ACTIVE = 'sidebar-body-active';
+  const SLIDE_UP_IN = 'slide-up-in';
+
+  let sidebar = document.querySelector('#sidebar'),
+  tocSideBar = document.querySelector('#tocSideBar'),
+  metaSideBar = document.querySelector('#metaSideBar'),
+  postToc = document.querySelector('#post_toc'),
+  postSiteMeta = document.querySelector('#post_side_meta'),
+  sidebarTitle = document.querySelector('.sidebar-title'),
+  sidebarBody = document.querySelector('#sidebar_body');
+
+  tocSideBar && tocSideBar.addEventListener('click', (e) => {
+    toggleSidebar(e);
+  });
+
+  metaSideBar && metaSideBar.addEventListener('click', (e) => {
+    toggleSidebar(e);
+  });
+
+  function toggleSidebar(e) {
+    let currentTitle = document.querySelector("."+SIDEBAR_TITLE_ACTIVE);
+    if (currentTitle == e.srcElement) {
+      return ;
+    }
+    let current, showElement, hideElement;
+    if (e.srcElement == metaSideBar) {
+      showElement = postSiteMeta;
+      hideElement = postToc;
+    } else if (e.srcElement == tocSideBar){
+      showElement = postToc;
+      hideElement = postSiteMeta;
+    }
+    currentTitle.classList.remove(SIDEBAR_TITLE_ACTIVE);
+    e.srcElement.classList.add(SIDEBAR_TITLE_ACTIVE);
+
+    jQuery.Velocity(hideElement, 'stop');
+    jQuery.Velocity(hideElement, 'transition.slideUpOut', {
+      display: 'none',
+      duration: 200,
+      complete: function () {
+        jQuery.Velocity(showElement, 'transition.slideDownIn', {
+          duration: 200
+        });
+      }
+    })
+    hideElement.classList.remove(SIDEBAR_BODY_ACTIVE);
+    showElement.classList.add(SIDEBAR_BODY_ACTIVE);
+  }
+
+  postToc && postToc.addEventListener('transitionend', function() {
+    this.classList.remove(SLIDE_UP_IN);
+  });
+
+  if (sidebarBody) {
+    if (sidebarBody.classList.contains('pisces') || sidebarBody.classList.contains('gemini')) {
+      let hasFix = false;
+      let scrollEl = document.querySelector('.main-continer');
+      let limitTop = document.querySelector('#nav_ul').children.length * 42 + 162;
+      window.addEventListener('scroll', function(e) {
+        if (document.scrollingElement.scrollTop >= limitTop) {
+          if (!hasFix) {
+            sidebar.classList.add('sidebar-fixed');
+            hasFix = true;
+          }
+        } else {
+          if (hasFix) {
+            sidebar.classList.remove('sidebar-fixed');
+            hasFix = false;
+          }
+        }
+      });
+    }
+  }
+  
+</script>
+        <div class="section-box box-shadow-wrapper">
+          <div class="section bg-color post post-page">
+            <section class="post-header">
+  <h1 class="post-title">
+    <a class="post-title-link" href="/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/"> 一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q） </a>
+  </h1>
+  <div class="post-meta">
+    
+    <span class="meta-item pc-show">
+      <i class="fa fa-calendar-o"></i>
+      <span class="language" data-lan="publish">发布于</span>
+      <span class="publish-time" data-t="2019-06-16T21:08:38+08:00">2019-06-16</span>
+      <span class="post-meta-divider pc-show">|</span>
+    </span>
+    
+    <span class="meta-item">
+      <i class="fa fa-folder-o"></i>
+      <span class="pc-show language" data-lan="category-in">标签:</span>
+       
+      <a href="/tag/KXkyIInGd/">
+        <span>docker</span>
+      </a>
+       
+    </span>
+    <span class="post-meta-divider">|</span>
+    
+    <span class="meta-item">
+      <i class="fa fa-clock-o"></i>
+      <span
+        >16<span class="language" data-lan="minute"
+          >分钟</span
+        ></span
+      >
+    </span>
+    <span class="meta-item">
+      <span class="post-meta-divider">|</span>
+      <i class="fa fa-file-word-o"></i>
+      <span
+        >9622<span class="pc-show language" data-lan="words"
+          >字数</span
+        ></span
+      >
+    </span>
+    
+  </div>
+</section>
+
+            <div class="post-body next-md-body" id="post_body">
+              <blockquote>
+<p>CQ-picfinder-robot是一个由<a href="https://moe.best/">綺凜博主</a>使用Nodejs编写的酷Q机器人插件，本文根据<strong><a href="http://www.moerats.com/">Rat&rsquo;s</a></strong>的文章搭建 <strong>Github地址：</strong><a href="https://github.com/Tsuk1ko/CQ-picfinder-robot">https://github.com/Tsuk1ko/CQ-picfinder-robot</a></p>
+</blockquote>
+<p> </p>
+<h1 id="安装">安装</h1>
+<p><strong>说明：</strong>该插件必须配合酷Q一起使用，且需要启动CoolQ HTTP API插件，并将配置文件use_ws设置为true，可参考：<a href="https://cqhttp.cc/docs/4.10/#/Configuration">插件使用文档</a>。</p>
+<ol>
+<li>安装CoolQ机器人，这里采取用Docker安装</li>
+</ol>
+<p>插件依赖 <a href="https://cqp.cc/">酷Q机器人</a> 以及相关插件和SDK运作，Pro 不是必须的，Air 也可，但 Air 无法发送图片，某些功能会受限  </p>
+<h2 id="安装docker">安装Docker：</h2>
+<pre><code>#CentOS 6
+rpm -iUvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+yum update -y
+yum -y install docker-io
+service docker start
+chkconfig docker on
+
+#CentOS 7、Debian、Ubuntu
+curl -sSL https://get.docker.com/ | sh
+systemctl start docker
+systemctl enable docker
+</code></pre>
+<p> </p>
+<h2 id="安装coolq">安装CoolQ：</h2>
+<pre><code>#安装酷Q Air图灵版
+docker run --name wine-coolq -d \
+-v /coolq:/home/user/coolq \
+-p 9000:9000 \
+-p 6700:6700 \
+-e VNC_PASSWD=kenshin \
+richardchien/cqhttp
+
+#安装酷Q Pro图灵版
+docker run --name wine-coolq -d \
+-v /coolq:/home/user/coolq \
+-p 9000:9000 \
+-p 6700:6700 \
+-e VNC_PASSWD=kenshin \
+-e COOLQ_URL=https://dlsec.cqp.me/cqp-tuling \
+richardchien/cqhttp
+</code></pre>
+<p>参数大致说明：</p>
+<pre><code>-p 将内部的Web运行端口9000映射到外部的9000，可自行修改端口。
+-v 将内部酷Q和其数据文件夹/home/user/coolq映射到外部的/coolq文件夹，可自行修改路径。
+-e VNC_PASSWD为VNC密码。注意该密码不能超过8个字符，默认MAX8char。
+</code></pre>
+<p>再删掉默认的配置文件，不然后面可能不会生成特定的QQ配置文件，使用命令：</p>
+<pre><code>rm -rf /coolq/app/io.github.richardchien.coolqhttpapi/config/general.ini
+</code></pre>
+<p>然后就可以访问http://ip:9000，输入VNC页面密码，文中默认kenshin，即可看到一个酷Q已经启动，如果是Pro的话，会先要你输入授权码。 如果打不开界面，还需要开启9000端口，一般出现在CentOS系统，开启如下:</p>
+<pre><code>#CentOS 6
+iptables -I INPUT -p tcp --dport 9000 -j ACCEPT
+service iptables save
+service iptables restart
+
+#CentOS 7
+firewall-cmd --zone=public --add-port=9000/tcp --permanent
+firewall-cmd --reload
+</code></pre>
+<p>[caption id=&quot;“ align=”alignnone“ width=”363“] <img src="https://img.vim-cn.com/1e/f3aa0e6c5932ffb9ec67442257ad2f86ba9885.png" alt="" /> 酷Q登录界面[/caption] [caption id=&quot;” align=“alignnone” width=“784”] <img src="https://img.vim-cn.com/31/a1b1258a01e0fb623eeaea1feda863e453d03c.png" alt="" /> 登录成功[/caption] 第一次登录QQ账号会生成特定的CoolQ HTTP API配置文件，路径为app/io.github.richardchien.coolqhttpapi/config，然后进行如下修改：</p>
+<pre><code>#注意每次更换新的QQ号登录机器人，都要进行该操作
+1、根据路径找到配置文件，格式为QQ号.json
+2、编辑配置文件，将use_ws后面的false改为true
+
+#不想麻烦的，可以直接ssh客户端使用命令修改，命令如下：
+sed -i 's#&quot;use_ws&quot;: false#&quot;use_ws&quot;: true#g' /coolq/app/io.github.richardchien.coolqhttpapi/config/*.json
+</code></pre>
+<p>接下来在VNC页面，右键右下角悬浮球，快速重启机器人即可。  </p>
+<h2 id="安装nodejs">安装Nodejs</h2>
+<pre><code>#Debian/Ubuntu系统
+curl -sL https://deb.nodesource.com/setup_10.x | bash -
+apt install -y git nodejs 
+
+#CentOS系统
+curl -sL https://rpm.nodesource.com/setup_10.x | bash -
+yum install nodejs git -y
+</code></pre>
+<p> </p>
+<h2 id="安装cq-picfinder-robot">安装CQ-picfinder-robot</h2>
+<pre><code>#拉取项目
+git clone https://github.com/Tsuk1ko/CQ-picfinder-robot.git
+cd CQ-picfinder-robot
+#复制配置文件
+cp config.default.json config.json
+#安装依赖
+npm i
+#安装pm2
+npm install -g pm2
+</code></pre>
+<p>config.json配置文件参考如下：</p>
+<pre><code>#别直接将下面配置文件复制进去，JSON是不允许注释的，仅供参考
+{
+    //前面这几项配置请参考https://github.com/momocow/node-cq-websocket/blob/master/docs/api/CQWebSocket.md#cqwebsocketoption
+    &quot;host&quot;: &quot;127.0.0.1&quot;,
+    &quot;port&quot;: 6700,
+    &quot;enableAPI&quot;: true,
+    &quot;enableEvent&quot;: true,
+    &quot;access_token&quot;: &quot;&quot;,
+    &quot;reconnection&quot;: true,
+    &quot;reconnectionAttempts&quot;: 10,
+    &quot;reconnectionDelay&quot;: 5000,
+    //以下开始都是搜图机器人配置
+    &quot;picfinder&quot;: {
+        &quot;debug&quot;: false,            //调试模式，启用后会在控制台输出每次查询的返回文本
+        &quot;admin&quot;: -1,               //指定管理者QQ，请务必设置
+        &quot;autoAddFriend&quot;: false,    //自动同意好友申请（false则忽略，但不会拒绝）
+        &quot;addFriendAnswers&quot;: [],    //根据问题回答同意好友申请（后续详解
+        &quot;autoAddGroup&quot;: false,     //自动同意入群申请（false同上，但可以用命令手动允许，后续有说明）
+        &quot;searchLimit&quot;: 30,         //每名用户每日搜索次数限制
+        //复读机
+        &quot;repeat&quot;: {
+            &quot;enable&quot;: true,        //开关
+            &quot;times&quot;: 3,            //当检测到某个群有这么多次相同发言后会概率参与复读
+            &quot;probability&quot;: 40,     //复读概率（百分比）
+            &quot;commonProb&quot;: 0.1      //日常复读概率（百分比）
+        },
+        //setu功能
+        &quot;setu&quot;: {
+            &quot;enable&quot;: false,       //是否启用
+            &quot;allowPM&quot;: true,       //是否允许私聊使用
+            &quot;pximgProxy&quot;: &quot;&quot;,      //设置发送setu时使用的反向代理，后续详解
+            &quot;deleteTime&quot;: 30,      //发送后这么多秒自动撤回（0则不撤回，下同）
+            &quot;cd&quot;: 600,             //使用冷却时间（秒），每名用户独立，0则无冷却
+            &quot;limit&quot;: 30,           //每名用户每日次数限制
+            &quot;whiteGroup&quot;: [],      //群组白名单（请按照json数组格式填写）
+            &quot;whiteOnly&quot;: false,    //仅允许白名单群使用（与上面的私聊使用是独立的）
+            &quot;whiteCd&quot;: 0,          //白名单群组的使用冷却时间
+            &quot;whiteDeleteTime&quot;: 0   //白名单群组的撤回时间
+        },
+        //指令正则表达式
+        &quot;regs&quot;: {
+            //开启搜图模式
+            &quot;searchModeOn&quot;: &quot;竹竹搜[图圖]&quot;,
+            //关闭搜图模式
+            &quot;searchModeOff&quot;: &quot;[谢謝]+竹竹&quot;,
+            //签到
+            &quot;sign&quot;: &quot;我(.*)签到&quot;,
+            //setu
+            &quot;setu&quot;: &quot;(竹竹.*[来來发發给給].*[色瑟][图圖])|(--setu)&quot;
+        },
+        //回复
+        &quot;replys&quot;: {
+            //默认回复
+            &quot;default&quot;: &quot;必须要发送图片我才能帮你找噢_(:3」」\n支持批量！&quot;,
+            //调试模式时
+            &quot;debug&quot;: &quot;维护升级中，暂时不能使用，抱歉啦~&quot;,
+            //个人搜索次数到达上限时
+            &quot;personLimit&quot;: &quot;您今天搜的图太多辣！休息一下明天再来搜吧~&quot;,
+            //搜索失败时
+            &quot;failed&quot;: &quot;搜索失败惹 QAQ\n有可能是服务器网络爆炸，请重试一次&quot;,
+            //签到相关
+            &quot;sign&quot;: &quot;签到成功，送您10个赞！&quot;,
+            &quot;signed&quot;: &quot;您今天已经签到过啦_(:3」∠)_&quot;,
+            //开启搜图模式
+            &quot;searchModeOn&quot;: &quot;了解～请发送图片吧！支持批量噢！\n如想退出搜索模式请发送“谢谢竹竹”&quot;,
+            //已经开启搜图模式
+            &quot;searchModeAlreadyOn&quot;: &quot;您已经在搜图模式下啦！\n如想退出搜索模式请发送“谢谢竹竹”&quot;,
+            //关闭搜图模式
+            &quot;searchModeOff&quot;: &quot;不用谢～&quot;,
+            //已经关闭搜图模式
+            &quot;searchModeAlreadyOff&quot;: &quot;にゃ～&quot;,
+            //setu冷却中
+            &quot;setuLimit&quot;: &quot;乖，要懂得节制噢 →_→&quot;,
+            //setu请求错误
+            &quot;setuError&quot;: &quot;瑟图服务器爆炸惹_(:3」∠)_&quot;,
+            //其他不满足发送setu的条件
+            &quot;setuReject&quot;: &quot;很抱歉，该功能暂不开放_(:3」」&quot;
+        },
+        //OCR（详细见“附加功能”）
+        &quot;ocr&quot;: {
+            &quot;use&quot;: &quot;ocr.space&quot;, //选择使用的OCR服务
+            &quot;ocr.space&quot;: {
+                &quot;defaultLANG&quot;: &quot;eng&quot;,
+                &quot;apikey&quot;: &quot;&quot;
+            },
+            &quot;baidubce&quot;: {
+                &quot;useApi&quot;: &quot;accurate_basic&quot;,
+                &quot;apiKey&quot;: &quot;&quot;,
+                &quot;secretKey&quot;: &quot;&quot;
+            }
+        },
+        //明日方舟公开招募计算器（详细见“附加功能”）
+        &quot;akhr&quot;: {
+            &quot;enable&quot;: false,    //true则启用
+            &quot;ocr&quot;: &quot;ocr.space&quot;  //选择使用的OCR服务
+        }
+    },
+    //数据库配置（用于缓存搜图结果）
+    &quot;mysql&quot;: {
+        &quot;enable&quot;: false,       //是否开启缓存功能
+        &quot;expire&quot;: 172800,      //缓存时间（秒），默认为两天（172800秒）
+        &quot;host&quot;: &quot;127.0.0.1&quot;,   //数据库地址
+        &quot;port&quot;: 3306,          //端口
+        &quot;db&quot;: &quot;&quot;,              //数据库名
+        &quot;user&quot;: &quot;&quot;,            //用户名
+        &quot;password&quot;: &quot;&quot;,        //密码
+        &quot;expire&quot;: 172800       //缓存时间
+    },
+    //Saucenao地址，一般请不要动，除非你猜到了我提供此设置的意义（
+    &quot;saucenaoHost&quot;: [
+        &quot;saucenao.com&quot;
+    ],
+    //WhatAnime的域名，同上
+    &quot;whatanimeHost&quot;: [
+        &quot;trace.moe&quot;
+    ]
+}
+</code></pre>
+<p>我直接把大佬配置新建一个word，修改上传 启动及其它运行命令：</p>
+<pre><code>#首次运行(只要重启机器后的第一次就算首次)
+npm run pm2first
+#运行
+npm run pm2start
+#停止
+npm run pm2stop
+#重启
+npm run pm2restart
+#查看日志
+npm run pm2log
+</code></pre>
+<p>启动成功后建议查看下日志，如果显示连接成功即安装成功。  </p>
+<h1 id="使用">使用</h1>
+<p> </p>
+<h2 id="日常使用">日常使用</h2>
+<pre><code>#私聊
+1、直接发送图片即可
+2、详见下方搜图模式说明
+
+#群组&amp;讨论组
+1、@机器人并发送图片
+2、详见下方搜图模式说明(群限定)
+3、特别地，在群组中可以发送符合配置中正则表达式的发言以进入搜图模式，在搜图模式中，发送的所有图片即使不@也会被搜图，此功能通常用于在手机上无法在转发图片时@的情况；另外，进入搜图模式后也请务必记得退出搜图模式！
+
+#可以在同一条消息中包含多张图片(针对PC)，会自动批量搜索
+
+#搜索图片时可以在消息内包含以下参数来指定搜索范围或者使用某项功能，参数之间互斥，优先级从上到下
+1、--get-url：获取图片的在线链接（不会搜图）
+2、--a2d：使用 ascii2d 进行搜索（优势在于可搜索局部图）
+3、--pixiv：从P站中搜索
+4、--danbooru：从Danbooru中搜索
+5、--book：搜索本子
+6、--anime：搜索番剧
+
+#如果saucenao得到的结果相似度低于60%，会自动使用ascii2d进行搜索
+
+#如果搜索到本子，会自动在 nhentai 中搜索并返回链接(如果有汉化本会优先返回汉化本链接)
+
+#如果搜到番剧，会自动使用WhatAnime搜索番剧详细信息
+1、AnimeDB与WhatAnime的结果可能会不一致，是正常现象，毕竟这是两个不同的搜索引擎
+2、同时展示这两个搜索的目的是为了尽力得到你可能想要的识别结果
+</code></pre>
+<p> </p>
+<h2 id="搜图模式">搜图模式</h2>
+<pre><code>#搜图模式存在的意义是方便手机用户在转发图片等不方便在消息中夹带@或搜图参数的情况下指定搜索库
+
+#在私聊时直接发送图库关键字
+此时你发出来的下一张图（只有下一张，也就是一次性的）会使用指定搜索库
+
+#在群组中发送符合配置中正则表达式的发言进入搜图模式
+1、此时你发出的所有图片都会被搜图（默认使用全范围搜索）
+2、发送图库关键字后，你后续发出的所有图片都会使用你指定的搜索库
+3、每次使用完后请务必记得退出搜图模式啊，同理，也是发送符合配置中正则表达式的发言
+
+#图库关键字：
+1、all：默认的全范围搜索模式
+2、以下与上方“日常使用”中描述的搜索参数功能相同
+pixiv
+danbooru
+book
+anime
+</code></pre>
+<p> </p>
+<h2 id="处理好友申请">处理好友申请</h2>
+<pre><code>#如果在QQ中设置选择“允许任何人”，则直接通过，酷Q无法干预
+
+#如果选择“需要验证信息”，则是否通过由autoAddFriend设置项决定
+
+#如果选择“需要正确回答问题”，则是否通过由对方的回答决定，酷Q无法干预
+
+#如果选择“需要回答问题并由我确认”，则在autoAddFriend为true，且addFriendAnswers数组不为空的情况下会进行判断，只有对方的回答与addFriendAnswers的设置完全一致才会同意
+</code></pre>
+<p>autoAddFriend为false时不会主动拒绝申请，只是忽略申请而已，autoAddGroup同理。 addFriendAnswers配置规则：</p>
+<pre><code>#请将问题的答案顺次作为addFriendAnswers数组的元素写入，例：
+&quot;addFriendAnswers&quot;: [
+    &quot;问题一的答案&quot;,
+    &quot;问题二的答案&quot;
+]
+</code></pre>
+<p>目前貌似最多只可以设置两个问题，请一定要写入与问题个数相等数量的元素，多写会爆炸的。 如果你设置了两个问题但是只在addFriendAnswers数组中写了一个元素，那么只会验证第一个问题。  </p>
+<h2 id="手动同意进群申请">手动同意进群申请</h2>
+<p>当你设定了picfinder.admin为你自己的QQ后，假如123456789是你需要让机器人加的群，向机器人私聊发送<code>--add-group=123456789</code>，此时</p>
+<pre><code>#如果该群之前已经在机器人处于运行状态的时候邀请过机器人，那么该邀请会被直接同意
+#如果之前没有邀请过，那么下一次邀请将会被同意
+#以上两种操作都是一次性的
+</code></pre>
+<p> </p>
+<h2 id="封禁用户群组">封禁用户/群组</h2>
+<p>发送&ndash;ban-u=Q号或&ndash;ban-g=群号，该封禁功能并不是真的拉入黑名单，仅仅是忽略用户/群的发言，如果想解封请自行编辑data/ban.json删除对应Q号/群号。 更多配置和使用说明可以直接看下Github说明→<a href="https://github.com/Tsuk1ko/CQ-picfinder-robot#%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8">传送门</a>。</p>
+<h2 id="说明">说明</h2>
+<pre><code>#为什么有时候搜不想要的出结果？
+需要说明的是，搜图引擎发现新图片并收录也是需要时间的，因此画师刚上传的画作一般情况下是没办法搜到的
+
+另外，搜图时发送的图片必须是刚好完整的图片，使用以下几种情况的图片会导致大概率搜不到结果：
+1、使用的是原图的局部图，即因剪裁而不完整，此时可以尝试使用ascii2d的特征搜索功能
+2、图片被 马赛克/图片马赛克等 遮挡的部分面积过大
+3、截图没截好，留有黑边，例如为了省事直接使用手机截屏或者电脑手动框选截图，这种情况请在搜图前4自行编辑裁去与图片无关的部分
+4、清晰度过低的图片
+</code></pre>
+<p>最后说下重启操作，每次重启镜像都会生成general.ini文件，这貌似会引起特定QQ配置不生效，这可以在安装Docker镜像的时候加入变量-e COOLQ_ACCOUNT=123456来解决这个问题，也可以在重启时删掉该文件，然后登录VNC即可。</p>
+<pre><code>docker restart wine-coolq
+rm -rf /coolq/app/io.github.richardchien.coolqhttpapi/config/general.ini
+</code></pre>
+<p>  说来有点可惜，做好后因为某些原因我机子你懂的了，没有测试</p>
+
+            </div>
+            
+            
+              <div class="post-footer">
+  <ul class="post-copyright">
+    <li class="post-copyright-author">
+      <strong class="language" data-lan="author">本文作者：</strong>
+      BA7LCY
+    </li>
+    <li class="post-copyright-link">
+      <strong class="language" data-lan="link">本文链接：</strong>
+      <a href="/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/" title="一个二次元搜图、搜番、搜本子QQ机器人（基于酷Q）">/yi-ge-er-ci-yuan-sou-tu-sou-fan-sou-ben-zi-qq-ji-qi-ren-ji-yu-ku-q/</a>
+    </li>
+    <li class="post-copyright-license">
+      <strong class="language" data-lan="copyright">版权声明： </strong>
+      本博客所有文章除特别声明外，均采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i> BY-NC-SA</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+  <div class="tags">
+    
+      <a href="/tag/KXkyIInGd/"># docker</a>
+    
+  </div>
+  <div class="nav">
+    <div class="nav-prev">
+      
+        <i class="fa fa-chevron-left"></i>
+        <a class="nav-pc-next" title="Ubuntu/Debian一键安装运行ASF挂卡脚本" href="/ubuntudebian-yi-jian-an-zhuang-yun-xing-asf-gua-qia-jiao-ben/">Ubuntu/Debian一键安装运行ASF挂卡脚本</a class="nav-pc-next">
+        <a class="nav-mobile-prev" title="Ubuntu/Debian一键安装运行ASF挂卡脚本" href="/ubuntudebian-yi-jian-an-zhuang-yun-xing-asf-gua-qia-jiao-ben/">上一篇</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a class="nav-pc-next" title="在线音乐站搭建" href="/zai-xian-yin-le-zhan-da-jian/">在线音乐站搭建</a>
+        <a class="nav-mobile-next" title="在线音乐站搭建" href="/zai-xian-yin-le-zhan-da-jian/">下一篇</a>
+        <i class="fa fa-chevron-right"></i>
+      
+    </div>
+  </div>
+</div>
+            
+            
+  
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-box">
+  <footer class="footer">
+    <center id="runTimeBox">
+      已运行:<span id="run_time"></span>
+    </center>
+    <span id="busuanzi_container_site_pv">浏览数:<span id="busuanzi_value_site_pv"></span> 次</span>
+    <span class="post-meta-divider">|</span>
+    <span id="busuanzi_container_site_uv">访客数:<span id="busuanzi_value_site_uv"></span> 人</span>
+
+    <script>
+      BirthDay = new Date('2018-08-08');
+      if (BirthDay.getTime()) {
+        function runTime() {
+          str = "";
+          today = new Date();
+          timeold = today.getTime() - BirthDay.getTime();
+          msPerDay = 24 * 60 * 60 * 1000;
+          e_daysold = timeold / msPerDay;
+          daysold = Math.floor(e_daysold);
+          str += daysold + "天";
+          return str;
+        }
+        setInterval(function () {
+          $("#run_time").html(runTime());
+        }, 1000);
+      } else {
+        document.querySelector('.footer').removeChild(document.querySelector('#runTimeBox'));
+      }
+    </script>
+    <div class="poweredby">
+      Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a>
+    </div>
+  </footer>
+  
+    
+        <div class="pisces back-to-top" id="back_to_top">
+          <i class="fa fa-arrow-up"></i>
+          
+            <span class="scrollpercent"> <span id="back_to_top_text">0</span>% </span>
+            
+        </div>
+        
+          
+            
+              <div class="bg-img">
+                <img src="https://dailybing.com/api/v1" alt="" onerror="this.style.display='none'" />
+              </div>
+              
+                
+                  
+                        
+</div>
+<script>
+  let sideBarOpen = "sidebar-open";
+  let body = document.body;
+  let back2Top = document.querySelector("#back_to_top"),
+    back2TopText = document.querySelector("#back_to_top_text"),
+    drawerBox = document.querySelector("#drawer_box"),
+    rightSideBar = document.querySelector(".sidebar"),
+    viewport = document.querySelector("body");
+
+  function scrollAnimation(currentY, targetY) {
+    let needScrollTop = targetY - currentY;
+    let _currentY = currentY;
+    setTimeout(() => {
+      const dist = Math.ceil(needScrollTop / 10);
+      _currentY += dist;
+      window.scrollTo(_currentY, currentY);
+      if (needScrollTop > 10 || needScrollTop < -10) {
+        scrollAnimation(_currentY, targetY);
+      } else {
+        window.scrollTo(_currentY, targetY);
+      }
+    }, 1);
+  }
+
+  back2Top.addEventListener("click", function (e) {
+    scrollAnimation(document.scrollingElement.scrollTop, 0);
+    e.stopPropagation();
+    return false;
+  });
+
+  window.addEventListener("scroll", function (e) {
+    let percent =
+      (document.scrollingElement.scrollTop /
+        (document.scrollingElement.scrollHeight -
+          document.scrollingElement.clientHeight)) *
+      100;
+    if (percent > 1 && !back2Top.classList.contains("back-top-active")) {
+      back2Top.classList.add("back-top-active");
+    }
+    if (percent == 0) {
+      back2Top.classList.remove("back-top-active");
+    }
+    if (back2TopText) {
+      back2TopText.textContent = Math.floor(percent);
+    }
+  });
+
+  let hasCacu = false;
+  window.addEventListener("resize", function (e) {
+    calcuHeight();
+  });
+
+  function calcuHeight() {
+    // 动态调整站点概览高度
+    if (
+      (!hasCacu && back2Top.classList.contains("pisces")) ||
+      back2Top.classList.contains("gemini")
+    ) {
+      let sideBar = document.querySelector(".sidebar");
+      let navUl = document.querySelector("#site_nav");
+      sideBar.style =
+        "margin-top:" + (navUl.offsetHeight + navUl.offsetTop + 15) + "px;";
+      hasCacu = true;
+    }
+  }
+  calcuHeight();
+
+  let open = false,
+    MOTION_TIME = 300,
+    RIGHT_MOVE_DIS = "320px";
+
+  if (drawerBox) {
+    let rightMotions = document.querySelectorAll(".right-motion");
+    let right = drawerBox.classList.contains("right");
+
+    let transitionDir = right
+      ? "transition.slideRightIn"
+      : "transition.slideLeftIn";
+
+    let openProp, closeProp;
+    if (right) {
+      openProp = {
+        paddingRight: RIGHT_MOVE_DIS,
+      };
+      closeProp = {
+        paddingRight: "0px",
+      };
+    } else {
+      openProp = {
+        paddingLeft: RIGHT_MOVE_DIS,
+      };
+      closeProp = {
+        paddingLeft: "0px",
+      };
+    }
+
+    drawerBox.onclick = function () {
+      open = !open;
+      jQuery.Velocity(rightSideBar, "stop");
+      jQuery.Velocity(viewport, "stop");
+      jQuery.Velocity(rightMotions, "stop");
+      if (open) {
+        jQuery.Velocity(
+          rightSideBar,
+          {
+            width: RIGHT_MOVE_DIS,
+          },
+          {
+            duration: MOTION_TIME,
+            begin: function () {
+              jQuery.Velocity(rightMotions, transitionDir, {});
+            },
+          }
+        );
+        jQuery.Velocity(viewport, openProp, {
+          duration: MOTION_TIME,
+        });
+      } else {
+        jQuery.Velocity(
+          rightSideBar,
+          {
+            width: "0px",
+          },
+          {
+            duration: MOTION_TIME,
+            begin: function () {
+              jQuery.Velocity(rightMotions, {
+                opacity: 0,
+              });
+            },
+          }
+        );
+        jQuery.Velocity(viewport, closeProp, {
+          duration: MOTION_TIME,
+        });
+      }
+      for (let i = 0; i < drawerBox.children.length; i++) {
+        drawerBox.children[i].classList.toggle("muse-line");
+      }
+      drawerBox.classList.toggle(sideBarOpen);
+    };
+  }
+
+  // 链接跳转
+  let newWindow = "true";
+  if (newWindow === "true") {
+    let links = document.querySelectorAll(".post-body a");
+    links.forEach((item) => {
+      if (!item.classList.contains("btn")) {
+        item.setAttribute("target", "_blank");
+      }
+    });
+  }
+
+  let faSearch = document.querySelector("#fa_search");
+  faSearch &&
+    faSearch.addEventListener("click", function () {
+      document.querySelector("#search_mask").style = "";
+    });
+
+  // 代码高亮
+  hljs.initHighlightingOnLoad();
+
+  // 离开当前页title变化
+  var leaveTitle = "";
+  var normal_title = document.title;
+  if (leaveTitle) {
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState == "hidden") {
+        normal_title = document.title;
+        document.title = leaveTitle;
+      } else {
+        document.title = normal_title;
+      }
+    });
+  }
+</script>
+
+<link rel="stylesheet" href="/media/css/jquery.fancybox.css" />
+<script src="/media/js/jquery.fancybox.js"></script>
+
+<script>
+  let images = document.querySelectorAll(".section img");
+  images.forEach((image) => {
+    var parent = image.parentElement;
+    var next = image.nextElementSibling;
+    parent.removeChild(image);
+    var aelem = document.createElement("a");
+    aelem.href = image.src;
+    aelem.dataset["fancybox"] = "images";
+    aelem.dataset["rel"] = "fancybox-button";
+    aelem.classList.add("fancybox");
+    aelem.appendChild(image);
+    parent.insertBefore(aelem, next);
+  });
+</script>
+    
+  </div>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: next-pro v0.4.1 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+
+  <div class="search-mask" id="search_mask" style="display: none;">
+  <div class="search-box">
+    <div class="search-title">
+      <i class="fa fa-search"></i>
+      <div class="input-box">
+        <input id="search" type="text" class="language" data-lan="search" placeholder="搜索">
+      </div>
+      <i id="close" class="fa fa-times-circle"></i>
+    </div>
+    <div class="stat-box">
+      <span id="stat_count">0</span><span class="language" data-lan="stat">条相关条目，使用了</span><span id="stat_times">0</span><span class="language" data-lan="stat-time">毫秒</span>
+      <hr>
+    </div>
+    <div class="result" id="result">
+    </div>
+    <div class="page">
+      <div id="page_ul"></div>
+    </div>
+  </div>
+</div>
+<script>
+  !function () {
+    let searchMask = document.querySelector('#search_mask');
+    let result = document.querySelector('#result');
+    let searchBox = document.querySelector('#search');
+    let statCount = document.querySelector('#stat_count');
+    let statTimes = document.querySelector('#stat_times');
+    let pageUl = document.querySelector('#page_ul');
+    let close = document.querySelector('#close');
+    
+    close.addEventListener('click', function() {
+      searchMask.style = 'display: none;'
+    })
+
+    let finds = [];
+    let contents = [];
+    let pageSize = 10;
+  fetch('/api/search.json').then(function (r) { return r.json() }).then(function (rows) {
+    contents = rows.map(function (row) { return { title: row.title, details: row.content || '', link: row.link } });
+    if (searchBox.value) searchBox.dispatchEvent(new Event('input'));
+  }).catch(function () { searchBox.placeholder = '搜索索引不可用'; });
+
+    function appendResults(page) {
+    result.textContent = ''; pageUl.textContent = '';
+    finds.slice(page*pageSize,(page+1)*pageSize).forEach(function (entry) {
+      if (!/^(https?:\/\/|\/)/.test(entry.link)) return;
+      const item=document.createElement('div'), a=document.createElement('a');
+      item.className='item'; a.className='result-title'; a.href=entry.link; a.textContent=entry.title;
+      item.appendChild(a); result.appendChild(item);
+    });
+    for (let i=0; i<Math.ceil(finds.length/pageSize); i++) {
+      const button=document.createElement('span'); button.textContent=i+1; button.className=i===page?'current':'';
+      button.onclick=function(){appendResults(i)};pageUl.appendChild(button);
+    }
+  }
+  function search(delay) {
+      let timer = null
+      return function () {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          let start = Date.now();
+          let segments = searchBox.value.split(' ').filter(c => c != '');
+          if (segments.length <= 0) {
+            return;
+          }
+          finds = [];
+          let htmlResult = '';
+          contents.forEach(content => {
+            let title = content.title;
+            let positions = [];
+            let find = false;
+            segments.forEach((segment) => {
+              if (content.title.includes(segment)) {
+                find = true;
+                positions.push({
+                  start: content.title.indexOf(segment),
+                  count: segment.length
+                })
+              } else if (content.details.includes(segment)) {
+                find = true;
+              }
+            });
+            if (find) {
+              finds.push({
+                title: content.title,
+                link: content.link,
+                positions
+              });
+            }
+          })
+          appendResults(0);
+          statCount.textContent = finds.length;
+          statTimes.textContent = Date.now() - start;
+        }, delay)
+      }
+    }
+    searchBox.addEventListener('input', search(200));
+  }()
+</script>
+
+<input hidden id="copy" />
+<script>
+  !function () {
+    let times = document.querySelectorAll('.publish-time');
+    for (let i = 0; i < times.length; i++) {
+      let date = times[i].dataset.t;
+      let time = Math.floor((new Date().getTime() - new Date(date).getTime()) / 1000);
+      if (time < 60) {
+        str = time + '秒之前';
+      } else if (time < 3600) {
+        str = Math.floor(time / 60) + '分钟之前';
+      } else if (time >= 3600 && time < 86400) {
+        str = Math.floor(time / 3600) + '小时之前';
+      } else if (time >= 86400 && time < 259200) {
+        str = Math.floor(time / 86400) + '天之前';
+      } else {
+        str = times[i].textContent;
+      }
+      times[i].textContent = str;
+    }
+  }();
+</script>
+
+<script>
+  let language = 'zh-cn';
+  if (language !== '') {
+    let map = new Map();
+    if (language === 'en') {
+      map.set('search', 'Search');
+      map.set('category', 'Categories');
+      map.set('article', 'Articles');
+      map.set('tag', 'Tags');
+      map.set('top', 'Top');
+      map.set('publish', 'published');
+      map.set('minute', ' minutes');
+      map.set('read-more', 'Read More');
+      map.set('view', 'View');
+      map.set('words', ' words');
+      map.set('category-in', 'category in');
+      map.set('preview', 'Meta');
+      map.set('index', 'Toc');
+      map.set('no-archives', "You haven't created yet");
+      map.set('archives', " articles in total");
+      map.set('cloud-tags', " tags in total");
+      map.set('copyright', "Copyright: ");
+      map.set('author', "Author: ");
+      map.set('link', "Link: ");
+      map.set('leave-message', "Leave a message");
+      map.set('format', "Links Format");
+      map.set('site-name', "Name: ");
+      map.set('site-link', "Link: ");
+      map.set('site-desc', "Desc: ");
+      map.set('stat', " related results, taking ");
+      map.set('stat-time', " ms");
+      map.set('site-img', "Image: ");
+    }
+
+    if (map.size > 0) {
+      let lanElems = document.querySelectorAll('.language');
+      lanElems.forEach(elem => {
+        let lan = elem.dataset.lan, text = map.get(lan);
+        if (elem.__proto__ === HTMLInputElement.prototype) {
+          elem.placeholder = text
+        } else {
+          if (elem.dataset.count) {
+            text = elem.dataset.count + text;
+          }
+          elem.textContent = text;
+        }
+      })
+    }
+  }
+
+  window.Clipboard = (function (window, document, navigator) {
+    var textArea,
+      copy;
+
+    // 判断是不是ios端
+    function isOS() {
+      return navigator.userAgent.match(/ipad|iphone/i);
+    }
+    //创建文本元素
+    function createTextArea(text) {
+      textArea = document.createElement('textArea');
+      textArea.value = text;
+      textArea.style.width = 0;
+      textArea.style.height = 0;
+      textArea.clientHeight = 0;
+      textArea.clientWidth = 0;
+      document.body.appendChild(textArea);
+    }
+    //选择内容
+    function selectText() {
+      var range,
+        selection;
+
+      if (isOS()) {
+        range = document.createRange();
+        range.selectNodeContents(textArea);
+        selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        textArea.setSelectionRange(0, 999999);
+      } else {
+        textArea.select();
+      }
+    }
+
+    //复制到剪贴板
+    function copyToClipboard() {
+      try {
+        document.execCommand("Copy")
+      } catch (err) {
+        alert("复制错误！请手动复制！")
+      }
+      document.body.removeChild(textArea);
+    }
+
+    copy = function (text) {
+      createTextArea(text);
+      selectText();
+      copyToClipboard();
+    };
+
+    return {
+      copy: copy
+    };
+  })(window, document, navigator);
+
+  function copyCode(e) {
+    if (e.srcElement.tagName === 'SPAN' && e.srcElement.classList.contains('copy-code')) {
+      let code = e.currentTarget.querySelector('code');
+      var text = code.innerText;
+      if (e.srcElement.textContent === '复制成功') {
+        return;
+      }
+      e.srcElement.textContent = '复制成功';
+      (function (elem) {
+        setTimeout(() => {
+          if (elem.textContent === '复制成功') {
+            elem.textContent = '复制代码'
+          }
+        }, 1000);
+      })(e.srcElement)
+      Clipboard.copy(text);
+    }
+  }
+
+  let pres = document.querySelectorAll('pre');
+  pres.forEach(pre => {
+    let code = pre.querySelector('code');
+    let copyElem = document.createElement('span');
+    copyElem.classList.add('copy-code');
+    copyElem.textContent = '复制代码';
+    pre.appendChild(copyElem);
+    pre.onclick = copyCode
+  })
+
+</script>
+<style>@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style>
+
+
+
+
+
+</html>
